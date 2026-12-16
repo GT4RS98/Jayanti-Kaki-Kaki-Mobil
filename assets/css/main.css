@@ -84,8 +84,8 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 40px; margin-bottom: 48px; }
 .section-heading h2 { margin: 23px 0 0; }
 .service-grid { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.service-card { position: relative; min-height: 300px; padding: 25px 23px 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background-image: var(--service-card-background, linear-gradient(145deg, rgba(255,255,255,.025), transparent 65%)); background-size: cover; background-position: center; background-repeat: no-repeat; transition: filter .25s ease, transform .25s ease; }
-.service-card:hover { z-index: 1; transform: translateY(-5px); filter: brightness(1.08); }
+.service-card { position: relative; min-height: 300px; padding: 25px 23px 28px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background-color: var(--ink-card); background-image: linear-gradient(180deg, rgba(17,17,17,.16) 0%, rgba(17,17,17,.42) 52%, rgba(17,17,17,.78) 100%), var(--service-card-background, linear-gradient(145deg, rgba(255,255,255,.025), transparent 65%)); background-size: cover; background-position: center; background-repeat: no-repeat; transition: filter .25s ease, transform .25s ease; }
+.service-card:hover { z-index: 1; transform: translateY(-5px); filter: brightness(1.12); }
 .service-number { color: var(--yellow); font-size: 10px; font-weight: 800; letter-spacing: .12em; }
 .service-icon { display: grid; width: 54px; height: 54px; place-items: center; margin: 27px 0 22px; border: 1px solid rgba(253,199,41,.38); color: var(--yellow); }
 .service-icon svg { width: 34px; height: 34px; }
