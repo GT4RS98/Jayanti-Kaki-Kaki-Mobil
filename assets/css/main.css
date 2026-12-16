@@ -28,7 +28,7 @@ img, svg { display: block; max-width: 100%; }
 .site-header { position: sticky; z-index: 50; top: 0; border-bottom: 1px solid rgba(255,255,255,.08); background: rgba(17,17,17,.92); backdrop-filter: blur(18px); }
 .header-inner { display: flex; min-height: 82px; align-items: center; justify-content: space-between; gap: 28px; }
 .brand { display: inline-flex; align-items: center; gap: 11px; flex-shrink: 0; }
-.brand-mark { display: grid; width: 42px; height: 42px; place-items: center; border: 2px solid var(--yellow); color: var(--yellow); font-family: var(--font-display); font-size: 25px; font-weight: 800; line-height: 1; transform: skew(-7deg); }
+.brand-mark { display: block; width: 42px; height: 42px; flex: 0 0 auto; object-fit: contain; }
 .brand-copy { display: grid; gap: 1px; line-height: 1.1; }
 .brand-copy strong { color: var(--paper); font-family: var(--font-display); font-size: 17px; font-weight: 800; letter-spacing: .16em; }
 .brand-copy small { color: var(--yellow); font-size: 9px; font-weight: 700; letter-spacing: .19em; }
@@ -123,7 +123,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .contact h2 em { color: #5C4500; }
 .contact-copy > p:last-child { max-width: 520px; margin: 0; color: #493A12; font-size: 13px; line-height: 1.8; }
 .contact-side { display: grid; justify-items: center; gap: 10px; padding-left: 30px; border-left: 1px solid rgba(17,17,17,.25); }
-.contact-mark { display: grid; width: 76px; height: 76px; place-items: center; border: 3px solid var(--ink); font-family: var(--font-display); font-size: 46px; font-weight: 800; line-height: 1; transform: skew(-7deg); }
+.contact-mark { display: block; width: 76px; height: 76px; object-fit: contain; }
 .contact-caption { font-size: 9px; font-weight: 800; letter-spacing: .17em; line-height: 1.5; text-align: center; }
 
 .site-footer { background: var(--ink); }
@@ -177,7 +177,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   .contact { padding: 54px 0; }
   .contact-panel { grid-template-columns: 1fr; gap: 35px; padding: 38px 28px; }
   .contact-side { grid-template-columns: auto 1fr; justify-items: start; gap: 12px 18px; padding: 25px 0 0; border-top: 1px solid rgba(17,17,17,.25); border-left: 0; }
-  .contact-mark { grid-row: span 2; width: 58px; height: 58px; font-size: 35px; }
+  .contact-mark { grid-row: span 2; width: 58px; height: 58px; }
   .contact-caption { align-self: end; text-align: left; }
   .contact-footnote { max-width: 250px; margin: 0; text-align: left; }
   .footer-main { min-height: auto; flex-wrap: wrap; padding-top: 35px; padding-bottom: 30px; }
