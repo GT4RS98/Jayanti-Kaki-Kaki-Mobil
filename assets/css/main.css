@@ -221,3 +221,27 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .hero-art { isolation: isolate; }
 @media (max-width: 720px) { .hero-art { width: calc(100% + 36px); margin: 8px -18px 0; } .car-illustration { width: 110%; } }
 @media (max-width: 420px) { .car-illustration { width: 112%; } }
+
+
+/* Animated yellow underline for primary navigation links. */
+.primary-nav > a:not(.nav-cta) {
+  position: relative;
+}
+
+.primary-nav > a:not(.nav-cta)::after {
+  position: absolute;
+  right: 0;
+  bottom: -9px;
+  left: 0;
+  height: 2px;
+  background: var(--yellow);
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform .32s cubic-bezier(.22, 1, .36, 1);
+}
+
+.primary-nav > a:not(.nav-cta):hover::after,
+.primary-nav > a:not(.nav-cta):focus-visible::after {
+  transform: scaleX(1);
+}
