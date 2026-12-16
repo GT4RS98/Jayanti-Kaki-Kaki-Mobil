@@ -229,6 +229,11 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .branch-card p { max-width: 300px; margin: 0 0 20px; color: #A8A69F; font-size: 12px; line-height: 1.8; }
 .branch-card a { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; color: var(--yellow); font-size: 11px; font-weight: 800; }
 .branch-card a span { font-size: 16px; }
+.branch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: auto; }
+.branch-actions a { margin-top: 0; }
+.branch-actions .branch-whatsapp-link { color: #F4F1E8; }
+.branch-actions .branch-whatsapp-link:hover { color: var(--yellow); }
+
 .branch-note { margin: 18px 0 0; color: #858279; font-size: 10px; line-height: 1.8; }
 @media (max-width: 900px) { .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .branch-grid { grid-template-columns: 1fr; } .branch-card { min-height: 190px; } }
