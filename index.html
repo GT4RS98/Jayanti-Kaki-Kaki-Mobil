@@ -3,15 +3,191 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="">
-  <title>Jayanti | Website Resmi</title>
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Jayanti Kaki Kaki Mobil — fokus pada pemeriksaan dan perawatan sistem kaki-kaki mobil.">
+  <meta name="color-scheme" content="dark">
+  <title>Jayanti Kaki Kaki Mobil | Spesialis Kaki-Kaki Mobil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/css/main.css">
   <script src="./assets/js/main.js" defer></script>
 </head>
 <body>
-  <header id="site-header"></header>
-  <main id="main-content"></main>
-  <footer id="site-footer"></footer>
+  <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#beranda" aria-label="Jayanti Kaki Kaki Mobil, beranda">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-copy"><strong>JAYANTI</strong><small>KAKI KAKI MOBIL</small></span>
+      </a>
+
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Buka navigasi">
+        <span></span><span></span>
+      </button>
+
+      <nav class="primary-nav" id="primary-navigation" aria-label="Navigasi utama">
+        <a href="#beranda">Beranda</a>
+        <a href="#layanan">Layanan</a>
+        <a href="#pendekatan">Keunggulan</a>
+        <a href="#proses">Proses</a>
+        <a class="nav-cta" href="#kontak">Hubungi Kami <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero section" id="beranda">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="container hero-layout">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> SPESIALIS KAKI-KAKI MOBIL</p>
+          <h1>Perjalanan nyaman dimulai dari <em>kaki-kaki</em> yang terawat.</h1>
+          <p class="hero-description">Kenali kondisi kendaraan Anda dengan pemeriksaan yang tepat dan penanganan yang berfokus pada sistem kaki-kaki mobil.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#layanan">Jelajahi Layanan <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#pendekatan">Kenali Jayanti <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-note"><span class="note-line"></span><span>Fokus pada detail. Mengutamakan kenyamanan berkendara.</span></div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Ilustrasi teknis kendaraan dan sistem suspensi">
+          <div class="art-orbit orbit-one"></div>
+          <div class="art-orbit orbit-two"></div>
+          <div class="art-label label-top"><span>01 / FOCUS</span><strong>SUSPENSION<br> & STEERING</strong></div>
+          <svg class="car-illustration" viewBox="0 0 760 390" xmlns="http://www.w3.org/2000/svg" fill="none" aria-hidden="true">
+            <path d="M78 252L111 205C124 186 147 173 173 168L264 151L329 91C345 76 365 68 387 68H492C519 68 544 81 559 103L607 172L671 195C692 203 706 222 706 245V278H58V271C58 263 65 256 78 252Z" stroke="#FDC729" stroke-width="5" stroke-linejoin="round"/>
+            <path d="M284 149L340 99C352 88 367 82 384 82H488C507 82 525 91 536 107L581 170L284 149Z" fill="#FDC729" fill-opacity=".10" stroke="#FDC729" stroke-width="3"/>
+            <path d="M350 101L322 149M489 84L511 164" stroke="#FDC729" stroke-opacity=".55" stroke-width="2"/>
+            <path d="M87 235H676M116 204L246 184M604 184L661 205" stroke="#FDC729" stroke-opacity=".55" stroke-width="2"/>
+            <path d="M171 278C171 241 201 211 238 211C275 211 305 241 305 278M523 278C523 241 553 211 590 211C627 211 657 241 657 278" stroke="#FDC729" stroke-width="5"/>
+            <circle cx="238" cy="278" r="37" fill="#111111" stroke="#FDC729" stroke-width="5"/>
+            <circle cx="238" cy="278" r="12" fill="#FDC729"/>
+            <circle cx="590" cy="278" r="37" fill="#111111" stroke="#FDC729" stroke-width="5"/>
+            <circle cx="590" cy="278" r="12" fill="#FDC729"/>
+            <path d="M145 278H90M681 278H719" stroke="#FDC729" stroke-width="3" stroke-linecap="round"/>
+            <path d="M380 320V352M363 336H397" stroke="#FDC729" stroke-opacity=".65" stroke-width="2"/>
+            <path d="M238 315V348M590 315V348" stroke="#FDC729" stroke-opacity=".55" stroke-dasharray="4 7" stroke-width="2"/>
+          </svg>
+          <div class="art-label label-bottom"><span>JAYANTI / AUTOMOTIVE</span><strong>BUILT AROUND<br>YOUR COMFORT.</strong></div>
+          <div class="art-index">J<span>—</span>01</div>
+        </div>
+      </div>
+      <div class="hero-bottom container">
+        <span>LAYANAN KHUSUS KAKI-KAKI MOBIL</span>
+        <span class="scroll-cue">GULIR UNTUK MENJELAJAHI <b>↓</b></span>
+      </div>
+    </section>
+
+    <section class="intro section" id="pendekatan">
+      <div class="container intro-layout">
+        <div class="section-kicker"><span>01</span><span class="kicker-rule"></span><span>TENTANG PENDEKATAN KAMI</span></div>
+        <div class="intro-content">
+          <h2>Bukan sekadar mengganti komponen. <em>Pahami kondisinya lebih dulu.</em></h2>
+          <p>Setiap gejala pada kendaraan perlu diperiksa dengan cermat. Jayanti berfokus pada area kaki-kaki mobil agar pemilik kendaraan dapat memahami kondisi komponen dan pilihan penanganannya.</p>
+          <a class="text-link dark-link" href="#proses">Lihat alur pemeriksaan <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="services section" id="layanan">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <div class="section-kicker light-kicker"><span>02</span><span class="kicker-rule"></span><span>AREA LAYANAN</span></div>
+            <h2>Perhatian pada setiap<br><em>komponen penting.</em></h2>
+          </div>
+          <p>Fokus pemeriksaan dan perawatan pada bagian kendaraan yang berpengaruh terhadap kestabilan, kendali, dan kenyamanan berkendara.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01</span>
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M12 8V40M36 8V40M12 14H36M12 34H36M18 14L30 34M30 14L18 34" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.7"/></svg></div>
+            <h3>Sistem Suspensi</h3>
+            <p>Pemeriksaan komponen suspensi untuk membantu menjaga kestabilan dan kenyamanan kendaraan.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02</span>
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="24" r="5" stroke="currentColor" stroke-width="1.7"/><path d="M24 9V19M24 29V39M9 24H19M29 24H39" stroke="currentColor" stroke-width="1.7"/></svg></div>
+            <h3>Sistem Kemudi</h3>
+            <p>Perhatian pada komponen pengarah roda dan bagian yang mendukung kendali kendaraan.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03</span>
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><path d="M8 24H40M13 17L8 24L13 31M35 17L40 24L35 31M24 8V40" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="24" r="9" stroke="currentColor" stroke-width="1.7"/></svg></div>
+            <h3>Sambungan & Penopang</h3>
+            <p>Pemeriksaan bagian penghubung dan penopang yang bekerja saat roda bergerak.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+          <article class="service-card">
+            <span class="service-number">04</span>
+            <div class="service-icon" aria-hidden="true"><svg viewBox="0 0 48 48" fill="none"><circle cx="24" cy="24" r="15" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="24" r="9" stroke="currentColor" stroke-width="1.7"/><circle cx="24" cy="24" r="3" fill="currentColor"/><path d="M24 4V9M24 39V44M4 24H9M39 24H44" stroke="currentColor" stroke-width="1.7"/></svg></div>
+            <h3>Roda & Bantalan</h3>
+            <p>Pengecekan area roda dan bantalan untuk mengenali gejala keausan atau kelonggaran.</p>
+            <span class="service-arrow" aria-hidden="true">↗</span>
+          </article>
+        </div>
+        <p class="service-disclaimer">Jenis pekerjaan dan tindakan perbaikan ditentukan berdasarkan hasil pemeriksaan kendaraan.</p>
+      </div>
+    </section>
+
+    <section class="principles section">
+      <div class="container principles-layout">
+        <div class="principles-title">
+          <div class="section-kicker"><span>03</span><span class="kicker-rule"></span><span>PRINSIP KERJA</span></div>
+          <h2>Jelas dalam proses.<br><em>Teliti dalam detail.</em></h2>
+        </div>
+        <div class="principle-list">
+          <article><span>01</span><div><h3>Pemeriksaan terarah</h3><p>Mulai dengan memahami keluhan dan memeriksa area yang berkaitan.</p></div></article>
+          <article><span>02</span><div><h3>Penjelasan yang mudah dipahami</h3><p>Kondisi komponen dan rekomendasi penanganan disampaikan dengan jelas.</p></div></article>
+          <article><span>03</span><div><h3>Fokus pada kebutuhan kendaraan</h3><p>Penanganan disesuaikan dengan kondisi kendaraan, bukan sekadar dugaan.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="process section" id="proses">
+      <div class="container">
+        <div class="section-kicker light-kicker"><span>04</span><span class="kicker-rule"></span><span>ALUR LAYANAN</span></div>
+        <div class="process-heading"><h2>Mulai dari memahami<br><em>keluhan kendaraan.</em></h2><p>Alur sederhana agar Anda mengetahui apa yang perlu dilakukan berikutnya.</p></div>
+        <div class="process-steps">
+          <article><span>01</span><h3>Ceritakan keluhan</h3><p>Sampaikan gejala atau perubahan yang Anda rasakan saat berkendara.</p></article>
+          <article><span>02</span><h3>Pemeriksaan</h3><p>Area terkait diperiksa untuk mengetahui kondisi komponen.</p></article>
+          <article><span>03</span><h3>Diskusi penanganan</h3><p>Hasil pemeriksaan dan rekomendasi dibahas sebelum pekerjaan dilakukan.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact section" id="kontak">
+      <div class="container contact-panel">
+        <div class="contact-pattern" aria-hidden="true"></div>
+        <div class="contact-copy">
+          <p class="eyebrow"><span></span> JAYANTI KAKI KAKI MOBIL</p>
+          <h2>Pastikan setiap perjalanan terasa <em>lebih nyaman.</em></h2>
+          <p>Hubungi Jayanti untuk menanyakan informasi layanan dan jadwal pemeriksaan kendaraan.</p>
+        </div>
+        <div class="contact-side">
+          <span class="contact-mark" aria-hidden="true">J</span>
+          <span class="contact-caption">SPESIALIS<br>KAKI-KAKI MOBIL</span>
+          <span class="contact-footnote">Informasi kontak dan lokasi akan ditambahkan setelah dikonfirmasi.</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#beranda">
+        <span class="brand-mark" aria-hidden="true">J</span>
+        <span class="brand-copy"><strong>JAYANTI</strong><small>KAKI KAKI MOBIL</small></span>
+      </a>
+      <p>Fokus pada sistem kaki-kaki mobil.<br>Mengutamakan kenyamanan berkendara.</p>
+      <a class="back-top" href="#beranda">KEMBALI KE ATAS ↑</a>
+    </div>
+    <div class="container footer-bottom"><span>© <span data-year>2026</span> Jayanti Kaki Kaki Mobil.</span><span>DIRANCANG DENGAN FOKUS PADA DETAIL.</span></div>
+  </footer>
 </body>
 </html>
