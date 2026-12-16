@@ -1,59 +1,41 @@
 # Jayanti Kaki Kaki Mobil — Official Website
 
-Responsive, framework-free official website concept using the public information located during the content research.
+Website resmi Jayanti Kaki Kaki Mobil. Dibuat menggunakan HTML, CSS, dan JavaScript tanpa framework atau proses build.
 
-## Brand and identity
+## Identitas visual
 
-- Brand name: Jayanti Kaki Kaki
-- Public brand history: "Since 1998" is stated in the trademark description published by Indonesia's Directorate General of Intellectual Property (DJKI).
-- Brand colors: golden yellow and black, as described in the DJKI trademark publication.
-- Primary design colors: `#FDC729` and `#111111`.
+- Warna utama: kuning emas `#FDC729` dan hitam `#111111`.
+- Tipografi: DM Sans dan Manrope, dengan fallback sans-serif.
+- Tata letak responsif untuk desktop, tablet, dan ponsel.
 
-## Publicly documented business scope
+## Konten
 
-The older Jayanti website describes:
-- Rekondisi kaki-kaki and shock mobil.
-- Check-up / inspection of the vehicle's kaki-kaki.
-- A "stooring" service description for certain reconditioned spare parts.
-- Consultation about repair costs before work is agreed.
+Situs memperkenalkan layanan pemeriksaan dan rekondisi kaki-kaki mobil, suspensi, shockbreaker, serta sistem kemudi. Ketersediaan layanan dan komponen dapat berbeda menurut kendaraan dan cabang; pelanggan sebaiknya mengonfirmasi sebelum datang.
 
-The DJKI trademark record lists automotive parts and repair-related goods/services including suspension, shock absorbers, ball joints, tie rods, rack steer, stabilizers, bearings, bushing arms, axle components, brake components, vehicle inspection, maintenance and repair.
+Halaman mencantumkan empat lokasi:
+- Antasari, Jakarta Selatan
+- Jati Padang, Jakarta Selatan
+- Kalimalang, Jakarta Timur
+- Cilenggang, Tangerang Selatan
 
-The page groups these items into broad service categories. It does not promise that every listed component is available for every vehicle.
+Kontak pusat yang ditampilkan: **+62 819-0833-5809**. Nomor WhatsApp cabang ditampilkan pada bagian masing-masing lokasi.
 
-## Public branch information
+Alamat, kontak cabang, dan status operasional perlu dikonfirmasi secara berkala sebelum publikasi. Situs tidak mencantumkan jam operasional karena informasi publik yang tersedia belum konsisten.
 
-The page currently lists Antasari, Jati Padang, Kalimalang, Depok (Kukusan), and Tangerang Selatan (Cilenggang), based on company profiles and public business directories.
+## Struktur proyek
 
-Addresses, operating status, branch-specific contacts, and hours should be confirmed with Jayanti before production launch. Online listings may be outdated or inconsistent.
+- `index.html` — struktur halaman dan konten.
+- `assets/css/main.css` — gaya visual dan aturan responsif.
+- `assets/js/main.js` — navigasi seluler dan tahun footer.
+- `Neon Gold Audi A4 on Black.png` — gambar utama pada bagian hero.
 
-## Contact details
+## Menjalankan secara lokal
 
-The older Jayanti website publishes:
-- WhatsApp: 0812-8683-1918 and 0819-0833-5809
-- Phone: 0813-8586-4675
-- Email: jayantikakikaki99@gmail.com
+Buka `index.html` langsung di browser, atau jalankan server statis dari direktori proyek. Tidak diperlukan instalasi dependency.
 
-A current Antasari business listing and multiple branch listings also show 0819-0833-5809. The website uses this as a published contact point, but visitors are advised to reconfirm it. Operating hours are omitted because public sources conflict.
+## Pemeriksaan sebelum rilis
 
-## Sources
-
-- Jayanti legacy website: https://jayantikakikaki99.wixsite.com/jayantikakikaki
-- DJKI trademark publication, application DID2024054840: https://www.dgip.go.id/uploads/berita_resmi/file/d49974a394372f6ad7463fb78c20b042.pdf
-- Jayanti Jaya company profile: https://www.linkedin.com/company/jayanti-jaya
-- Jayanti Kaki Kaki company profile: https://glints.com/id/companies/jayanti-kaki-kaki/1786576b-d5c7-4341-bd2c-a093d913f2bb
-- IDN Times branch references: https://www.idntimes.com/automotive/car/7-bengkel-kaki-kaki-mobil-terdekat-di-jakarta-persiapan-mudik-00-kkx41-4qqh94
-- Depok branch reference: https://otopeta.com/bengkel-mobil/kota-depok/jayanti-kakikaki-depok/
-- Tangerang branch listing: https://www.google.com/maps/search/?api=1&query=Jayanti+Kakikaki+Tangerang+Cilenggang
-
-## Development
-
-No build step is required. Open `index.html` in a browser or serve the repository with any static HTTP server. Google Fonts are loaded remotely; system sans-serif fallbacks are provided.
-
-## Verification before production
-
-- Confirm the current service catalogue and supported vehicle types.
-- Confirm all five branches, addresses, and active status.
-- Confirm WhatsApp / phone / email details.
-- Confirm each branch's operating hours.
-- Confirm whether any warranty terms, guarantees, and service policies remain current.
+- Pastikan alamat, nomor kontak, dan status setiap cabang masih benar.
+- Konfirmasi layanan yang tersedia di masing-masing cabang.
+- Periksa tampilan pada lebar layar ponsel, tablet, dan desktop.
+- Pastikan gambar hero dapat dimuat dari jalur relatif repository.
