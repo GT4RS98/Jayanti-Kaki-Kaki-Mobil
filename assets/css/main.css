@@ -7,8 +7,8 @@
   --paper: #F4F1E8;
   --muted: #A8A69F;
   --line: rgba(255, 255, 255, .13);
-  --font-body: "DM Sans", sans-serif;
-  --font-display: "Manrope", sans-serif;
+  --font-body: "Montserrat", sans-serif;
+  --font-display: "Montserrat", sans-serif;
   --container: 1180px;
 }
 
@@ -64,7 +64,6 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .hero-art { position: relative; display: grid; min-width: 0; aspect-ratio: 1.78; place-items: center; }
 .hero-art::before { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(253,199,41,.07), transparent 68%); content: ""; }
 .car-illustration { position: relative; z-index: 2; display: block; width: 112%; max-width: none; height: auto; object-fit: contain; filter: drop-shadow(0 20px 34px rgba(0,0,0,.42)); }
-.art-index span { color: var(--paper); }
 .hero-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; padding-top: 17px; padding-bottom: 20px; border-top: 1px solid var(--line); color: #77766F; font-size: 9px; font-weight: 700; letter-spacing: .16em; }
 .scroll-cue b { margin-left: 8px; color: var(--yellow); font-size: 15px; }
 
