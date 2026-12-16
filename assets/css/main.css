@@ -62,8 +62,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 60px; color: #77766F; font-size: 10px; letter-spacing: .04em; }
 .note-line { width: 34px; height: 1px; background: var(--yellow); }
 .hero-art { position: relative; display: grid; min-width: 0; aspect-ratio: 1.78; place-items: center; }
-.hero-art::before { position: absolute; width: 78%; aspect-ratio: 1; border: 1px solid rgba(253,199,41,.16); border-radius: 50%; content: ""; }
-.hero-art::after { position: absolute; width: 58%; aspect-ratio: 1; border: 1px dashed rgba(253,199,41,.24); border-radius: 50%; content: ""; }
+.hero-art::before { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(253,199,41,.07), transparent 68%); content: ""; }
 .car-illustration { position: relative; z-index: 2; display: block; width: 112%; max-width: none; height: auto; object-fit: contain; filter: drop-shadow(0 20px 34px rgba(0,0,0,.42)); }
 .art-label { position: absolute; z-index: 3; display: grid; gap: 5px; padding: 12px 14px; border: 1px solid rgba(253,199,41,.32); background: rgba(17,17,17,.82); }
 .art-label span { color: var(--yellow); font-size: 8px; font-weight: 800; letter-spacing: .17em; }
@@ -224,14 +223,11 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .branch-actions .branch-whatsapp-link { color: #F4F1E8; }
 .branch-actions .branch-whatsapp-link:hover { color: var(--yellow); }
 
-.branch-note { margin: 18px 0 0; color: #858279; font-size: 10px; line-height: 1.8; }
 @media (max-width: 900px) { .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .branch-grid { grid-template-columns: 1fr; } .branch-card { min-height: 190px; } }
 
 
 /* Hero artwork: keep the car balanced with the copy on desktop and mobile. */
 .hero-art { isolation: isolate; }
-.hero-art::before { width: 78%; background: radial-gradient(circle, rgba(253,199,41,.07), transparent 68%); border: 0; }
-.hero-art::after { display: none; }
 @media (max-width: 720px) { .hero-art { width: calc(100% + 36px); margin: 8px -18px 0; } .car-illustration { width: 110%; } }
 @media (max-width: 420px) { .car-illustration { width: 112%; } }
