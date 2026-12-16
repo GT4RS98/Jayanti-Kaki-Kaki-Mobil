@@ -61,13 +61,10 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .text-link:hover span { transform: translateX(5px); }
 .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 60px; color: #77766F; font-size: 10px; letter-spacing: .04em; }
 .note-line { width: 34px; height: 1px; background: var(--yellow); }
-.hero-art { position: relative; min-height: 440px; display: grid; place-items: center; }
+.hero-art { position: relative; display: grid; min-width: 0; aspect-ratio: 1.78; place-items: center; }
 .hero-art::before { position: absolute; width: 78%; aspect-ratio: 1; border: 1px solid rgba(253,199,41,.16); border-radius: 50%; content: ""; }
 .hero-art::after { position: absolute; width: 58%; aspect-ratio: 1; border: 1px dashed rgba(253,199,41,.24); border-radius: 50%; content: ""; }
-.art-orbit { position: absolute; z-index: 1; border-radius: 50%; background: var(--yellow); box-shadow: 0 0 18px rgba(253,199,41,.7); }
-.orbit-one { top: 19%; right: 15%; width: 6px; height: 6px; }
-.orbit-two { bottom: 20%; left: 12%; width: 4px; height: 4px; }
-.car-illustration { position: relative; z-index: 2; width: 100%; overflow: visible; filter: drop-shadow(0 18px 35px rgba(0,0,0,.5)); }
+.car-illustration { position: relative; z-index: 2; display: block; width: 112%; max-width: none; height: auto; object-fit: contain; filter: drop-shadow(0 20px 34px rgba(0,0,0,.42)); }
 .art-label { position: absolute; z-index: 3; display: grid; gap: 5px; padding: 12px 14px; border: 1px solid rgba(253,199,41,.32); background: rgba(17,17,17,.82); }
 .art-label span { color: var(--yellow); font-size: 8px; font-weight: 800; letter-spacing: .17em; }
 .art-label strong { color: var(--paper); font-family: var(--font-display); font-size: 10px; line-height: 1.35; letter-spacing: .08em; }
@@ -104,7 +101,6 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .service-card h3 { margin-bottom: 10px; font-family: var(--font-display); font-size: 17px; font-weight: 800; letter-spacing: -.03em; }
 .service-card p { max-width: 235px; margin: 0; color: #99968D; font-size: 11px; line-height: 1.8; }
 .service-arrow { position: absolute; right: 22px; bottom: 21px; color: var(--yellow); font-size: 18px; }
-.service-disclaimer { margin: 17px 0 0; color: #77766F; font-size: 10px; }
 
 .principles { padding: 115px 0; background: var(--paper); color: var(--ink); }
 .principles-layout { display: grid; grid-template-columns: .9fr 1.1fr; gap: 90px; }
@@ -139,7 +135,6 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .contact-side { display: grid; justify-items: center; gap: 10px; padding-left: 30px; border-left: 1px solid rgba(17,17,17,.25); }
 .contact-mark { display: grid; width: 76px; height: 76px; place-items: center; border: 3px solid var(--ink); font-family: var(--font-display); font-size: 46px; font-weight: 800; line-height: 1; transform: skew(-7deg); }
 .contact-caption { font-size: 9px; font-weight: 800; letter-spacing: .17em; line-height: 1.5; text-align: center; }
-.contact-footnote { max-width: 175px; margin-top: 12px; color: #5B4710; font-size: 9px; line-height: 1.6; text-align: center; }
 
 .site-footer { background: var(--ink); }
 .footer-main { display: flex; min-height: 140px; align-items: center; justify-content: space-between; gap: 30px; }
@@ -152,7 +147,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   .primary-nav { gap: 18px; }
   .hero-layout { grid-template-columns: 1fr 1fr; gap: 20px; }
   .hero h1 { font-size: clamp(40px, 5.5vw, 58px); }
-  .hero-art { min-height: 370px; }
+  .hero-art { width: 100%; }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
   .service-card { min-height: 270px; }
   .principles-layout { gap: 45px; }
@@ -174,9 +169,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   .hero h1 { max-width: 540px; font-size: clamp(43px, 10vw, 62px); }
   .hero-description { font-size: 13px; }
   .hero-note { margin-top: 35px; }
-  .hero-art { min-height: 310px; margin: 5px -8px 0; }
-  .label-top { top: 8%; left: 3%; }
-  .label-bottom { right: 3%; bottom: 5%; }
+  .hero-art { width: calc(100% + 36px); margin: 8px -18px 0; }
   .hero-bottom { font-size: 8px; }
   .intro, .services, .principles, .process { padding: 78px 0; }
   .intro-layout, .principles-layout { grid-template-columns: 1fr; gap: 35px; }
@@ -207,9 +200,6 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   .hero h1 { font-size: 42px; }
   .hero-actions { gap: 18px; }
   .hero-actions .button { width: 100%; justify-content: space-between; }
-  .hero-art { min-height: 250px; }
-  .art-label { padding: 8px 9px; }
-  .art-label strong { font-size: 8px; }
   .hero-bottom { gap: 12px; font-size: 7px; letter-spacing: .1em; }
   .service-grid { grid-template-columns: 1fr; }
   .service-card { min-height: 245px; }
@@ -239,17 +229,9 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 @media (max-width: 520px) { .branch-grid { grid-template-columns: 1fr; } .branch-card { min-height: 190px; } }
 
 
-/* Audi A4 hero artwork */
-.hero-art { isolation: isolate; min-height: 440px; }
+/* Hero artwork: keep the car balanced with the copy on desktop and mobile. */
+.hero-art { isolation: isolate; }
 .hero-art::before { width: 78%; background: radial-gradient(circle, rgba(253,199,41,.07), transparent 68%); border: 0; }
 .hero-art::after { display: none; }
-.car-illustration { z-index: 2; width: 112%; max-width: none; height: auto; object-fit: contain; filter: drop-shadow(0 20px 34px rgba(0,0,0,.42)); }
-@media (max-width: 980px) { .car-illustration { width: 112%; } }
-@media (max-width: 720px) {
-  .hero-art { min-height: 0; aspect-ratio: 1.78; margin: 10px -18px 0; }
-  .car-illustration { width: 110%; }
-}
-@media (max-width: 420px) {
-  .hero-art { aspect-ratio: 1.78; }
-  .car-illustration { width: 112%; }
-}
+@media (max-width: 720px) { .hero-art { width: calc(100% + 36px); margin: 8px -18px 0; } .car-illustration { width: 110%; } }
+@media (max-width: 420px) { .car-illustration { width: 112%; } }
