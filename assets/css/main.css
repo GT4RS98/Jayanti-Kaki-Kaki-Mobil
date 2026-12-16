@@ -130,7 +130,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .footer-main { display: flex; min-height: 140px; align-items: center; justify-content: space-between; gap: 30px; }
 .footer-brand .brand-mark { width: 38px; height: 38px; }
 .footer-main > p { margin: 0; color: #858279; font-size: 11px; line-height: 1.8; }
-.back-top { color: var(--yellow); font-size: 9px; font-weight: 800; letter-spacing: .14em; }
+.footer-contact-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 1px solid var(--yellow); color: var(--yellow); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; transition: background .2s ease, color .2s ease; }\n.footer-contact-button:hover, .footer-contact-button:focus-visible { background: var(--yellow); color: var(--ink); }\n.footer-contact-button span { font-size: 15px; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; padding-bottom: 20px; border-top: 1px solid var(--line); color: #68665F; font-size: 9px; letter-spacing: .08em; }
 
 @media (max-width: 980px) {
