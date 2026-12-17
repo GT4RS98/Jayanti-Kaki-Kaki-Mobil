@@ -26,10 +26,10 @@ jobs:
 
           TARGET="/var/www/jayanti-kakikaki"
 
-          sudo git -C "$TARGET" fetch origin main
-          sudo git -C "$TARGET" reset --hard origin/main
+          sudo /usr/bin/git -C "$TARGET" fetch origin main
+          sudo /usr/bin/git -C "$TARGET" reset --hard origin/main
 
-          sudo chown -R root:root "$TARGET"
+          sudo /usr/bin/chown -R root:root "$TARGET"
           sudo /usr/sbin/nginx -t
-          
+
           curl -fsS -I http://10.66.66.1:8080
