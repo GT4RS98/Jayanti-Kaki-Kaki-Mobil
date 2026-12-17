@@ -27,7 +27,43 @@ if (menuToggle && primaryNavigation) {
   });
 
   window.addEventListener("resize", () => {
-    if (window.matchMedia("(min-width: 981px)").matches) closeMenu();
+    if (window.matchMedia("(min-width: 1101px)").matches) closeMenu();
+  });
+
+  // One indicator travels between desktop navigation links.
+  const underlineLinks = [...primaryNavigation.querySelectorAll("a:not(.nav-cta)")];
+  const underline = document.createElement("span");
+  underline.className = "nav-underline";
+  underline.setAttribute("aria-hidden", "true");
+  primaryNavigation.append(underline);
+
+  const moveUnderline = (link) => {
+    if (!window.matchMedia("(min-width: 1101px)").matches || !link) return;
+    const navRect = primaryNavigation.getBoundingClientRect();
+    const linkRect = link.getBoundingClientRect();
+    underline.style.width = `${linkRect.width}px`;
+    underline.style.top = `${linkRect.bottom - navRect.top + 5}px`;
+    underline.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
+    primaryNavigation.classList.add("has-underline");
+  };
+
+  underlineLinks.forEach((link) => {
+    link.addEventListener("pointerenter", () => moveUnderline(link));
+    link.addEventListener("focus", () => moveUnderline(link));
+  });
+
+  primaryNavigation.addEventListener("pointerleave", () => {
+    primaryNavigation.classList.remove("has-underline");
+  });
+
+  primaryNavigation.addEventListener("focusout", (event) => {
+    if (!primaryNavigation.contains(event.relatedTarget)) {
+      primaryNavigation.classList.remove("has-underline");
+    }
+  });
+
+  window.addEventListener("resize", () => {
+    primaryNavigation.classList.remove("has-underline");
   });
 }
 
