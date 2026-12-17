@@ -470,3 +470,208 @@ button { color: inherit; }
   }
 }
 
+
+
+/* Layout audit: consistent section rhythm, balanced branch cards, and a stable navbar. */
+:root {
+  --section-space: clamp(68px, 7.2vw, 96px);
+  --content-gap: clamp(24px, 3.5vw, 48px);
+}
+
+.intro,
+.services,
+.principles,
+.process,
+.branches {
+  padding-block: var(--section-space);
+}
+
+.intro-layout,
+.principles-layout {
+  column-gap: var(--content-gap);
+}
+
+.section-heading,
+.process-heading {
+  margin-bottom: clamp(32px, 4vw, 48px);
+}
+
+.service-grid,
+.branch-grid {
+  align-items: stretch;
+}
+
+.service-card,
+.branch-card {
+  min-width: 0;
+  height: 100%;
+}
+
+.branch-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.branch-card {
+  min-height: 250px;
+  padding: clamp(22px, 2.5vw, 30px);
+}
+
+.branch-card p {
+  max-width: 42ch;
+}
+
+.footer-main {
+  column-gap: clamp(16px, 2.5vw, 32px);
+}
+
+/* Keep the full desktop navigation only when every item has enough room. */
+@media (min-width: 1181px) {
+  .primary-nav {
+    gap: clamp(12px, 1.45vw, 20px);
+  }
+
+  .primary-nav > a {
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  .primary-nav .nav-cta {
+    gap: 10px;
+    padding: 11px 13px;
+  }
+}
+
+/* Collapse to a deliberate dropdown before the desktop links become crowded. */
+@media (max-width: 1180px) {
+  .header-inner {
+    min-height: 78px;
+  }
+
+  .menu-toggle {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    align-content: center;
+    justify-items: center;
+    gap: 6px;
+    flex: 0 0 auto;
+    border: 1px solid var(--line);
+    background: transparent;
+    color: var(--paper);
+    cursor: pointer;
+  }
+
+  .menu-toggle span {
+    width: 19px;
+    height: 2px;
+    background: var(--yellow);
+    transition: transform .2s ease;
+  }
+
+  .menu-toggle[aria-expanded="true"] span:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+
+  .menu-toggle[aria-expanded="true"] span:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+
+  .primary-nav {
+    position: absolute;
+    z-index: 55;
+    top: 100%;
+    right: 0;
+    left: 0;
+    display: none;
+    max-height: calc(100vh - 78px);
+    max-height: calc(100svh - 78px);
+    align-items: stretch;
+    gap: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 10px max(24px, calc((100vw - var(--container)) / 2)) 22px;
+    border-bottom: 1px solid var(--line);
+    background: rgba(17, 17, 17, .985);
+    box-shadow: 0 18px 28px rgba(0, 0, 0, .24);
+  }
+
+  .primary-nav.is-open {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .primary-nav > a:not(.nav-cta) {
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+  }
+
+  .primary-nav > a:not(.nav-cta)::after {
+    display: none;
+  }
+
+  .primary-nav .nav-cta {
+    justify-content: space-between;
+    margin-top: 14px;
+    padding: 14px 16px;
+  }
+}
+
+@media (max-width: 720px) {
+  .header-inner {
+    min-height: 72px;
+  }
+
+  .primary-nav {
+    max-height: calc(100vh - 72px);
+    max-height: calc(100svh - 72px);
+    padding-inline: 20px;
+  }
+
+  .intro,
+  .services,
+  .principles,
+  .process,
+  .branches {
+    padding-block: 64px;
+  }
+
+  .branch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .branch-card {
+    min-height: 245px;
+    padding: 22px 18px;
+  }
+
+  .branch-actions {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 520px) {
+  .branch-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .branch-card {
+    min-height: 205px;
+  }
+
+  .branch-actions {
+    gap: 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header-inner {
+    min-height: 68px;
+  }
+
+  .primary-nav {
+    max-height: calc(100vh - 68px);
+    max-height: calc(100svh - 68px);
+    padding-inline: 16px;
+  }
+}
