@@ -27,7 +27,8 @@ Alamat, kontak cabang, dan status operasional perlu dikonfirmasi secara berkala 
 - `index.html` — struktur halaman dan konten.
 - `assets/css/main.css` — gaya visual dan aturan responsif.
 - `assets/js/main.js` — navigasi seluler dan tahun footer.
-- `Lexus Ls250.png` — gambar utama pada bagian hero.
+- `REBORN DAN ZENIX.png` — gambar utama pada bagian hero.
+- `Kaki Kaki.png`, `Racksteer.png`, `Shock Absorber.png`, dan `disc brake.png` — gambar latar kartu layanan.
 - Foto cabang dapat disimpan di `assets/images/branches/` setelah foto final tersedia.
 - Background contact panel sengaja memakai gradient bawaan; URL gambar belum ditentukan.
 
@@ -40,4 +41,5 @@ Buka `index.html` langsung di browser, atau jalankan server statis dari direktor
 - Pastikan alamat, nomor kontak, dan status setiap cabang masih benar.
 - Konfirmasi layanan yang tersedia di masing-masing cabang.
 - Periksa tampilan pada lebar layar ponsel, tablet, dan desktop.
-- Pastikan gambar hero dapat dimuat dari jalur relatif repository.
+- Pastikan gambar hero dan seluruh gambar layanan dapat dimuat dari jalur relatif repository.
+- Uji navigasi pada lebar 320px, 375px, 720px, 768px, 900px, 980px, dan desktop.

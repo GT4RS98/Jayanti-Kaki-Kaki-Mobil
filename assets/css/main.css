@@ -6,7 +6,6 @@
   --yellow: #FDC729;
   --white: #FFFFFF;
   --paper: var(--white);
-  --muted: var(--white);
   --muted: #A8A69F;
   --line: rgba(255, 255, 255, .13);
   --font-body: "Montserrat", sans-serif;
@@ -63,7 +62,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .text-link:hover span { transform: translateX(5px); }
 .hero-note { display: flex; align-items: center; gap: 12px; margin-top: 60px; color: var(--white); font-size: 10px; letter-spacing: .04em; }
 .note-line { width: 34px; height: 1px; background: var(--yellow); }
-.hero-art { position: relative; display: grid; min-width: 0; aspect-ratio: 1.78; place-items: center; }
+.hero-art { position: relative; isolation: isolate; display: grid; min-width: 0; aspect-ratio: 1.78; place-items: center; }
 .hero-art::before { position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle, rgba(253,199,41,.07), transparent 68%); content: ""; }
 .car-illustration { position: relative; z-index: 2; display: block; width: 112%; max-width: none; height: auto; object-fit: contain; filter: drop-shadow(0 20px 34px rgba(0,0,0,.42)); }
 .hero-bottom { position: relative; z-index: 1; display: flex; justify-content: space-between; padding-top: 17px; padding-bottom: 20px; border-top: 1px solid var(--line); color: var(--white); font-size: 9px; font-weight: 700; letter-spacing: .16em; }
@@ -142,7 +141,14 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .footer-bottom { display: flex; justify-content: space-between; gap: 20px; padding-top: 18px; padding-bottom: 20px; border-top: 1px solid var(--line); color: var(--white); font-size: 9px; letter-spacing: .08em; }
 
 @media (max-width: 980px) {
-  .primary-nav { gap: 18px; }
+  .menu-toggle { display: grid; width: 42px; height: 42px; align-content: center; justify-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; color: var(--paper); cursor: pointer; }
+  .menu-toggle span { width: 18px; height: 2px; background: var(--yellow); transition: transform .2s ease; }
+  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
+  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
+  .primary-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 32px 20px; border-bottom: 1px solid var(--line); background: #111; }
+  .primary-nav.is-open { display: flex; flex-direction: column; }
+  .primary-nav > a { padding: 13px 5px; border-bottom: 1px solid var(--line); }
+  .primary-nav .nav-cta { justify-content: space-between; margin-top: 12px; padding: 13px 15px; }
   .hero-layout { grid-template-columns: 1fr 1fr; gap: 20px; }
   .hero h1 { font-size: clamp(40px, 5.5vw, 58px); }
   .hero-art { width: 100%; }
@@ -153,14 +159,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 @media (max-width: 720px) {
   .container { width: min(100% - 40px, var(--container)); }
   .header-inner { min-height: 72px; }
-  .menu-toggle { display: grid; width: 42px; height: 42px; align-content: center; justify-items: center; gap: 6px; border: 1px solid var(--line); background: transparent; color: var(--paper); cursor: pointer; }
-  .menu-toggle span { width: 18px; height: 2px; background: var(--yellow); transition: transform .2s ease; }
-  .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(4px) rotate(45deg); }
-  .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-4px) rotate(-45deg); }
-  .primary-nav { position: absolute; top: 100%; right: 0; left: 0; display: none; align-items: stretch; gap: 0; padding: 8px 20px 20px; border-bottom: 1px solid var(--line); background: #111; }
-  .primary-nav.is-open { display: flex; flex-direction: column; }
-  .primary-nav > a { padding: 13px 5px; border-bottom: 1px solid var(--line); }
-  .primary-nav .nav-cta { justify-content: space-between; margin-top: 12px; padding: 13px 15px; }
+  .primary-nav { padding-inline: 20px; }
   .hero { min-height: auto; }
   .hero-layout { grid-template-columns: 1fr; gap: 10px; padding-top: 65px; padding-bottom: 35px; }
   .hero-copy { padding-bottom: 0; }
@@ -168,12 +167,13 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   .hero-description { font-size: 13px; }
   .hero-note { margin-top: 35px; }
   .hero-art { width: calc(100% + 36px); margin: 8px -18px 0; }
+  .car-illustration { width: 110%; }
   .hero-bottom { font-size: 8px; }
   .intro, .services, .principles, .process { padding: 64px 0; }
   .intro-layout, .principles-layout { grid-template-columns: 1fr; gap: 24px; }
   .intro h2, .section-heading h2, .principles h2, .process h2, .contact h2 { font-size: clamp(35px, 8vw, 48px); }
   .section-heading, .process-heading { display: block; }
-  .section-heading > p,   .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .service-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .service-card { min-height: 280px; padding: 20px 16px; }
   .service-card h3 { font-size: 15px; }
   .service-card p { font-size: 10px; }
@@ -192,6 +192,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   .container { width: calc(100% - 32px); }
   .brand-copy strong { font-size: 15px; }
   .hero h1 { font-size: 42px; }
+  .car-illustration { width: 112%; }
   .hero-actions { gap: 18px; }
   .hero-actions .button { width: 100%; justify-content: space-between; }
   .hero-bottom { gap: 12px; font-size: 7px; letter-spacing: .1em; }
@@ -221,12 +222,6 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 
 @media (max-width: 900px) { .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .branch-grid { grid-template-columns: 1fr; } .branch-card { min-height: 190px; } }
-
-
-/* Hero artwork: keep the car balanced with the copy on desktop and mobile. */
-.hero-art { isolation: isolate; }
-@media (max-width: 720px) { .hero-art { width: calc(100% + 36px); margin: 8px -18px 0; } .car-illustration { width: 110%; } }
-@media (max-width: 420px) { .car-illustration { width: 112%; } }
 
 
 /* Animated yellow underline for primary navigation links. */
