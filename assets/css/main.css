@@ -675,3 +675,55 @@ button { color: inherit; }
     padding-inline: 16px;
   }
 }
+
+
+/* Navbar refinement: centered labels, compact typography, and a closer underline. */
+@media (min-width: 1181px) {
+  .header-inner {
+    gap: 20px;
+  }
+
+  .primary-nav {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: clamp(10px, 1.15vw, 16px);
+  }
+
+  .primary-nav > a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 10px;
+    line-height: 1.35;
+    white-space: nowrap;
+  }
+
+  .primary-nav > a:not(.nav-cta)::after {
+    right: 4px;
+    bottom: -4px;
+    left: 4px;
+    height: 1px;
+  }
+
+  .primary-nav .nav-cta {
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    font-size: 10px;
+  }
+}
+
+/* Center every item in the compact dropdown, including its contact action. */
+@media (max-width: 1180px) {
+  .primary-nav > a:not(.nav-cta) {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .primary-nav .nav-cta {
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+}
