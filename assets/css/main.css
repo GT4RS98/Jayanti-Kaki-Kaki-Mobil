@@ -263,7 +263,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   right: 0;
   bottom: 0px;
   left: 0;
-  height: 2px;
+  height: 10px;
   background: var(--yellow);
   content: "";
   transform: scaleX(0);
