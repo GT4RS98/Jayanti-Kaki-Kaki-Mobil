@@ -23,13 +23,4 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-
-          TARGET="/var/www/jayanti-kakikaki"
-
-          sudo /usr/bin/git -C "$TARGET" fetch origin main
-          sudo /usr/bin/git -C "$TARGET" reset --hard origin/main
-
-          sudo /usr/bin/chown -R root:root "$TARGET"
-          sudo /usr/sbin/nginx -t
-
-          curl -fsS -I http://10.66.66.1:8080
+          sudo -n /usr/local/sbin/jayanti-deploy
