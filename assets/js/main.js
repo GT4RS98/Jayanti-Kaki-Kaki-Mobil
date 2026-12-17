@@ -52,3 +52,30 @@ if (backToTopButton) {
     });
   });
 }
+
+
+// Progressive scroll reveals: content remains visible if the observer is unavailable.
+const reduceMotionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+if ("IntersectionObserver" in window && !reduceMotionPreference.matches) {
+  const revealTargets = document.querySelectorAll(
+    ".intro-content, .service-card, .principles-title, .principle-list article, .process-heading, .process-steps article, .branch-card, .contact-panel"
+  );
+
+  const revealObserver = new IntersectionObserver((entries, observer) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      observer.unobserve(entry.target);
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -36px 0px"
+  });
+
+  revealTargets.forEach((element, index) => {
+    element.classList.add("reveal-on-scroll");
+    element.style.setProperty("--reveal-delay", `${(index % 4) * 75}ms`);
+    revealObserver.observe(element);
+  });
+}
