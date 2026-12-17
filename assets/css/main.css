@@ -675,3 +675,72 @@ button { color: inherit; }
     padding-inline: 16px;
   }
 }
+
+
+/* Navbar refinement: centered labels and compact, text-aligned underline. */
+@media (min-width: 1181px) {
+  .header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .brand {
+    grid-column: 1;
+    justify-self: start;
+  }
+
+  .primary-nav {
+    grid-column: 2;
+    justify-self: center;
+    align-items: center;
+    gap: clamp(12px, 1.15vw, 17px);
+  }
+
+  .primary-nav > a:not(.nav-cta) {
+    display: inline-flex;
+    min-height: 40px;
+    align-items: center;
+    justify-content: center;
+    padding-inline: 2px;
+    font-size: 10px;
+    line-height: 1.25;
+    text-align: center;
+  }
+
+  .primary-nav > a:not(.nav-cta)::after {
+    right: auto;
+    bottom: 3px;
+    left: 50%;
+    width: 62%;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+  }
+
+  .primary-nav > a:not(.nav-cta):hover::after,
+  .primary-nav > a:not(.nav-cta):focus-visible::after {
+    transform: translateX(-50%) scaleX(1);
+  }
+
+  .primary-nav .nav-cta {
+    justify-content: center;
+    gap: 9px;
+    padding: 10px 12px;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+}
+
+/* Center menu labels in the tablet and mobile dropdown as well. */
+@media (max-width: 1180px) {
+  .primary-nav > a:not(.nav-cta) {
+    justify-content: center;
+    text-align: center;
+  }
+
+  .primary-nav .nav-cta {
+    justify-content: center;
+    gap: 10px;
+    text-align: center;
+  }
+}
