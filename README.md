@@ -5,7 +5,7 @@ Website resmi Jayanti Kaki Kaki Mobil. Dibuat menggunakan HTML, CSS, dan JavaScr
 ## Identitas visual
 
 - Warna utama: kuning emas `#FDC729` dan hitam `#111111`.
-- Tipografi: DM Sans dan Manrope, dengan fallback sans-serif.
+- Tipografi: Montserrat, dengan fallback sans-serif.
 - Tata letak responsif untuk desktop, tablet, dan ponsel.
 
 ## Konten
@@ -27,7 +27,9 @@ Alamat, kontak cabang, dan status operasional perlu dikonfirmasi secara berkala 
 - `index.html` — struktur halaman dan konten.
 - `assets/css/main.css` — gaya visual dan aturan responsif.
 - `assets/js/main.js` — navigasi seluler dan tahun footer.
-- `Neon Gold Audi A4 on Black.png` — gambar utama pada bagian hero.
+- `Lexus Ls250.png` — gambar utama pada bagian hero.
+- Foto cabang dapat disimpan di `assets/images/branches/` setelah foto final tersedia.
+- Background contact panel sengaja memakai gradient bawaan; URL gambar belum ditentukan.
 
 ## Menjalankan secara lokal
 
