@@ -7,7 +7,7 @@ Dokumen ini menjadi panduan teknis repository. Perubahan website harus mengikuti
 ## Baseline repository
 
 - Branch produksi: `main`.
-- Baseline kode saat dokumentasi ini disusun: `06098ce8becf29467e45cde5da1352c9c71e34f4`.
+- Baseline kode saat audit kualitas: `f92f2cafca15de3b85fc1b1f69800e20d6140bba`.
 - Jenis aplikasi: website statis.
 - Teknologi: HTML, CSS, dan JavaScript vanilla.
 - Framework, package manager, dan proses build: tidak digunakan.
@@ -40,7 +40,7 @@ Baseline SHA adalah titik referensi audit, bukan pengganti riwayat Git. Setelah 
 | --- | --- |
 | `index.html` | Struktur halaman, metadata, konten, tautan cabang, kontak, dan referensi aset. |
 | `assets/css/main.css` | Desain visual, komponen, warna, tata letak, dan breakpoint responsif. |
-| `assets/js/main.js` | Navigasi seluler, penutupan menu, tahun footer, dan tombol kembali ke atas. |
+| `assets/js/main.js` | Navigasi seluler, penutupan menu, tahun footer, tombol kembali ke atas, dan scroll reveal. |
 | `.github/workflows/deploy.yml` | Menjalankan deployment otomatis ketika ada push ke `main`. |
 
 ## Referensi aset gambar saat ini
@@ -90,6 +90,7 @@ Navigasi menggunakan anchor ID pada halaman. Jika menambah, menghapus, atau meng
 - Menutup menu setelah tautan navigasi dipilih, tombol Escape ditekan, atau viewport kembali ke desktop.
 - Mengisi tahun footer dari waktu browser.
 - Menampilkan tombol kembali ke atas setelah halaman digulir.
+- Menambahkan scroll reveal berbasis `IntersectionObserver` untuk elemen konten, dengan fallback agar konten tetap terlihat jika fitur tidak tersedia dan dukungan `prefers-reduced-motion`.
 
 Jaga atribut aksesibilitas seperti `aria-expanded`, `aria-controls`, dan label tombol saat mengubah navigasi.
 
@@ -97,11 +98,11 @@ Jaga atribut aksesibilitas seperti `aria-expanded`, `aria-controls`, dan label t
 
 Breakpoint utama yang digunakan:
 
-- `980px`: navigasi desktop beralih ke tombol menu.
-- `900px`: grid cabang menjadi dua kolom.
-- `720px`: tata letak utama beralih ke susunan mobile.
-- `520px`: grid cabang menjadi satu kolom.
-- `420px`: grid layanan menjadi satu kolom.
+- `1100px`: grid cabang berubah dari empat menjadi dua kolom.
+- `980px`: navigasi desktop beralih ke tombol menu; breakpoint JavaScript untuk menutup menu saat kembali ke desktop adalah `981px`.
+- `720px`: tata letak utama beralih ke susunan mobile dan tombol mengambang disesuaikan.
+- `520px`: grid layanan dan cabang menjadi satu kolom.
+- `420px`: tipografi dan beberapa jarak elemen kecil disesuaikan.
 
 CSS juga menyediakan indikator `:focus-visible`, tautan skip-to-content, dan penyesuaian `prefers-reduced-motion`. Pertahankan dukungan keyboard dan reduced motion saat mengembangkan komponen.
 
