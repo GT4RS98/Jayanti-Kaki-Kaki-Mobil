@@ -5,7 +5,7 @@
   --ink-card: #202020;
   --yellow: #FDC729;
   --white: #FFFFFF;
-  --paper: var(--white);
+  --paper: #F5F3ED;
   --muted: #A8A69F;
   --line: rgba(255, 255, 255, .13);
   --font-body: "Montserrat", sans-serif;
@@ -290,7 +290,6 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 
 /* Visual refinement: clearer hierarchy, balanced layouts and accessible motion. */
 :root {
-  --paper: #F5F3ED;
   --surface-soft: #1C1C1C;
   --surface-raised: #242424;
   --motion-standard: cubic-bezier(.22, 1, .36, 1);
@@ -606,6 +605,12 @@ body {
   clip: rect(0,0,0,0);
   white-space: nowrap;
   border: 0;
+}
+
+/* Keep the two floating actions separate on desktop as well as mobile. */
+.back-to-top {
+  right: 29px;
+  bottom: 88px;
 }
 
 /* Scroll reveals are enabled only when JavaScript and IntersectionObserver are available. */
