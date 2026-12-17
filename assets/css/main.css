@@ -14,8 +14,8 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 90px; }
-body { min-width: 320px; margin: 0; background: var(--ink); color: var(--paper); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; }
+html { min-width: 320px; scroll-behavior: smooth; scroll-padding-top: 100px; }
+body { min-width: 320px; margin: 0; overflow-x: clip; background: var(--ink); color: var(--paper); font-family: var(--font-body); line-height: 1.65; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; }
 img, svg { display: block; max-width: 100%; }
@@ -143,9 +143,9 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   justify-content: center;
   gap: 12px;
   padding: 0 22px;
-  border: 1px solid #f5a623;
+  border: 1px solid var(--yellow);
   border-radius: 999px;
-  color: #f5a623;
+  color: var(--yellow);
   font-size: 10px;
   font-weight: 800;
   letter-spacing: .12em;
@@ -154,14 +154,14 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 }
 .footer-contact-button:hover,
 .footer-contact-button:focus-visible {
-  border-color: #ffb43b;
-  background: rgba(245, 166, 35, .08);
-  color: #ffb43b;
-  box-shadow: 0 0 0 1px rgba(245, 166, 35, .18), 0 0 12px rgba(245, 166, 35, .32), 0 0 24px rgba(245, 166, 35, .16);
+  border-color: var(--yellow);
+  background: rgba(253, 199, 41, .08);
+  color: var(--yellow);
+  box-shadow: 0 0 0 1px rgba(253, 199, 41, .18), 0 0 12px rgba(253, 199, 41, .32), 0 0 24px rgba(253, 199, 41, .16);
   transform: translateY(-1px);
 }
 .footer-contact-button:active {
-  background: rgba(245, 166, 35, .16);
+  background: rgba(253, 199, 41, .16);
   transform: translateY(0);
 }
 .footer-contact-button span { font-size: 15px; }
@@ -313,3 +313,198 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 @media (max-width: 520px) {
   .back-to-top { right: 16px; bottom: 16px; width: 44px; height: 44px; }
 }
+
+/* Consistency, keyboard access, and responsive hardening. */
+section[id] { scroll-margin-top: 100px; }
+
+a, button { -webkit-tap-highlight-color: transparent; }
+
+button { color: inherit; }
+
+.site-header {
+  background-color: rgba(17, 17, 17, .96);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.menu-toggle {
+  border-radius: 3px;
+  transition: border-color .2s ease, background-color .2s ease;
+}
+
+.menu-toggle:hover,
+.menu-toggle:focus-visible {
+  border-color: rgba(253, 199, 41, .7);
+  background: rgba(253, 199, 41, .07);
+}
+
+.primary-nav > a:not(.nav-cta):focus-visible::after {
+  transform: scaleX(1);
+}
+
+.button:focus-visible,
+.nav-cta:focus-visible,
+.footer-contact-button:focus-visible,
+.branch-card a:focus-visible,
+.footer-social-links a:focus-visible,
+.back-to-top:focus-visible {
+  outline-offset: 4px;
+}
+
+.service-card,
+.branch-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.service-card p {
+  -webkit-text-stroke: 0;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, .9), 0 0 10px rgba(0, 0, 0, .42);
+}
+
+.footer-contact-button {
+  border-color: var(--yellow);
+  color: var(--yellow);
+}
+
+.footer-contact-button:hover,
+.footer-contact-button:focus-visible {
+  border-color: var(--yellow);
+  background: rgba(253, 199, 41, .08);
+  color: var(--yellow);
+}
+
+.footer-contact-button:active {
+  background: rgba(253, 199, 41, .16);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-card:hover,
+  .branch-card:hover {
+    filter: brightness(1.1);
+  }
+}
+
+@media (max-width: 980px) {
+  .primary-nav {
+    z-index: 55;
+    max-height: calc(100vh - 82px);
+    max-height: calc(100svh - 82px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .hero-art {
+    min-width: 0;
+  }
+
+  .car-illustration {
+    width: 100%;
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 720px) {
+  html { scroll-padding-top: 82px; }
+
+  section[id] { scroll-margin-top: 82px; }
+
+  .hero-art {
+    max-width: 100%;
+  }
+
+  .footer-contact-button {
+    min-height: 42px;
+    padding-inline: 16px;
+    font-size: 9px;
+    letter-spacing: .08em;
+  }
+
+  .footer-social-links {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 420px) {
+  .header-inner { gap: 12px; }
+
+  .brand { gap: 8px; }
+
+  .brand-mark {
+    width: 36px;
+    height: 36px;
+  }
+
+  .brand-copy strong { font-size: 14px; }
+
+  .brand-copy small {
+    font-size: 8px;
+    letter-spacing: .14em;
+  }
+
+  .footer-main {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    text-align: center;
+  }
+
+  .footer-brand,
+  .footer-contact-button {
+    justify-self: center;
+  }
+
+  .footer-social-links {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .back-to-top {
+    right: 12px;
+    bottom: 12px;
+    width: 42px;
+    height: 42px;
+  }
+}
+
+@media (max-width: 360px) {
+  .container { width: calc(100% - 28px); }
+
+  .hero h1 { font-size: 38px; }
+
+  .hero-bottom {
+    flex-wrap: wrap;
+    letter-spacing: .06em;
+  }
+
+  .service-card { padding-inline: 14px; }
+
+  .footer-contact-button {
+    max-width: 100%;
+    gap: 8px;
+    padding-inline: 12px;
+    font-size: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+
+  .button:hover,
+  .service-card:hover,
+  .branch-card:hover,
+  .footer-social-links a:hover,
+  .footer-contact-button:hover {
+    transform: none;
+  }
+}
+
+@media (forced-colors: active) {
+  :focus-visible { outline: 2px solid Highlight; }
+
+  .button,
+  .nav-cta,
+  .footer-contact-button,
+  .back-to-top {
+    border: 1px solid ButtonText;
+  }
+}
+
