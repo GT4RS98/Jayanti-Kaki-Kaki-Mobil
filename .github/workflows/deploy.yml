@@ -1,0 +1,35 @@
+
+name: Deploy Jayanti Kaki Kaki
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jayanti-kaki-kaki-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Jayanti Server
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Update website
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TARGET="/var/www/jayanti-kakikaki"
+
+          sudo git -C "$TARGET" fetch origin main
+          sudo git -C "$TARGET" reset --hard origin/main
+
+          sudo chown -R root:root "$TARGET"
+          sudo nginx -t
+
+          curl -fsS -I http://10.66.66.1:8080
