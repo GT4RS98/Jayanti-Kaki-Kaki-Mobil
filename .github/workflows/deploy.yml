@@ -30,6 +30,6 @@ jobs:
           sudo git -C "$TARGET" reset --hard origin/main
 
           sudo chown -R root:root "$TARGET"
-          sudo nginx -t
-
+          sudo /usr/sbin/nginx -t
+          
           curl -fsS -I http://10.66.66.1:8080
