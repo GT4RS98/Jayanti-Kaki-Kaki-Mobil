@@ -261,7 +261,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .primary-nav > a:not(.nav-cta)::after {
   position: absolute;
   right: 0;
-  bottom: -9px;
+  bottom: -2px;
   left: 0;
   height: 2px;
   background: var(--yellow);
