@@ -1,0 +1,47 @@
+
+name: Deploy Jayanti Kaki Kaki
+
+on:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+concurrency:
+  group: jayanti-kaki-kaki-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy to Jayanti Server
+    runs-on: [self-hosted, Linux, X64]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Backup and deploy website
+        shell: bash
+        run: |
+          set -euo pipefail
+
+          TARGET="/var/www/jayanti-kakikaki"
+          BACKUP="/data/backups/jayanti-kakikaki"
+          TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
+
+          sudo mkdir -p "$BACKUP"
+          sudo tar -czf "$BACKUP/website-$TIMESTAMP.tar.gz" \
+            -C "$TARGET" .
+
+          sudo rsync -a --delete \
+            --exclude='.git' \
+            "$GITHUB_WORKSPACE/" "$TARGET/"
+
+          sudo chown -R root:root "$TARGET"
+          sudo find "$TARGET" -type d -exec chmod 755 {} \;
+          sudo find "$TARGET" -type f -exec chmod 644 {} \;
+
+          sudo nginx -t
+          curl -fsS -I http://10.66.66.1:8080
