@@ -272,6 +272,9 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 }
 
 .primary-nav > a:not(.nav-cta):hover::after,
+.primary-nav > a:not(.nav-cta):focus-visible::after {
+  transform: scaleX(1);
+}
 
 
 /* Floating back-to-top control, matched to the Jayanti yellow and black palette. */
