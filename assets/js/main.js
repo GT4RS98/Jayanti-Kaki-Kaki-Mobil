@@ -22,6 +22,17 @@ if (menuToggle && primaryNavigation) {
     link.addEventListener("click", closeMenu);
   });
 
+  // Dismiss the mobile menu when interaction moves outside the navigation.
+  document.addEventListener("pointerdown", (event) => {
+    if (
+      menuToggle.getAttribute("aria-expanded") === "true" &&
+      !menuToggle.contains(event.target) &&
+      !primaryNavigation.contains(event.target)
+    ) {
+      closeMenu();
+    }
+  });
+
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
       closeMenu();
