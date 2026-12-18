@@ -1,7 +1,9 @@
-
 name: Deploy Jayanti Kaki Kaki
 
 on:
+  pull_request:
+    branches:
+      - main
   push:
     branches:
       - main
@@ -9,15 +11,33 @@ on:
 permissions:
   contents: read
 
-concurrency:
-  group: jayanti-kaki-kaki-deploy
-  cancel-in-progress: false
-
 jobs:
+  validate:
+    name: Validate website source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Validate HTML, local assets, JSON-LD, and CSS
+        run: python3 .github/scripts/validate_site.py
+
+      - name: Check JavaScript syntax
+        run: node --check assets/js/main.js
+
   deploy:
     name: Deploy to Jayanti Server
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: validate
     runs-on: [self-hosted, Linux, X64]
-
+    concurrency:
+      group: jayanti-kaki-kaki-deploy
+      cancel-in-progress: false
     steps:
       - name: Update website
         shell: bash
