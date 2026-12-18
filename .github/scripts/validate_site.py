@@ -138,7 +138,7 @@ def main() -> int:
     else:
         css = CSS_FILE.read_text(encoding="utf-8")
         # Strip comments and quoted strings before checking block delimiters.
-        clean_css = re.sub(r"/\*.*?\*/|\\"(?:\\\\.|[^\\"\\\\])*\\"|'(?:\\\\.|[^'\\\\])*'", "", css, flags=re.DOTALL)
+        clean_css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
         if clean_css.count("{") != clean_css.count("}"):
             fail("CSS block braces are unbalanced")
 
