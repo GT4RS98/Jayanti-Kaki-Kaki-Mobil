@@ -212,15 +212,38 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .branch-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .branch-card { position: relative; isolation: isolate; display: flex; min-height: 230px; flex-direction: column; align-items: flex-start; overflow: hidden; padding: 25px 24px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background-color: var(--ink-card); background-image: linear-gradient(180deg, rgba(17,17,17,.42) 0%, rgba(17,17,17,.58) 48%, rgba(17,17,17,.88) 100%), var(--branch-card-background, linear-gradient(145deg, rgba(255,255,255,.06), transparent 70%)); background-size: cover; background-position: center; background-repeat: no-repeat; transition: filter .25s ease, transform .25s ease; }
 .branch-card:hover { z-index: 1; transform: translateY(-4px); filter: brightness(1.08); }
-.branch-region { color: var(--yellow); font-size: 9px; font-weight: 800; letter-spacing: .16em; }
+.branch-region { color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .16em; }
 .branch-card h3 { margin: 22px 0 9px; font-family: var(--font-display); font-size: 22px; font-weight: 800; }
 .branch-card p { max-width: 300px; margin: 0 0 20px; color: var(--white); font-size: 12px; line-height: 1.8; }
 .branch-card a { display: inline-flex; align-items: center; gap: 10px; margin-top: auto; color: var(--yellow); font-size: 11px; font-weight: 800; }
 .branch-card a span { font-size: 16px; }
 .branch-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: auto; }
 .branch-actions a { margin-top: 0; }
-.branch-actions .branch-whatsapp-link { color: var(--white); }
-.branch-actions .branch-whatsapp-link:hover { color: var(--yellow); }
+.branch-actions .branch-whatsapp-link {
+  min-height: 36px;
+  align-items: center;
+  padding: 7px 12px;
+  border: 1px solid rgba(253, 199, 41, .78);
+  color: var(--white);
+  transition:
+    transform .7s cubic-bezier(.2, .75, .25, 1),
+    color .55s ease,
+    background-color .55s ease,
+    border-color .55s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .branch-actions .branch-whatsapp-link:hover {
+    transform: translateY(-2px);
+    border-color: var(--yellow);
+    background-color: rgba(253, 199, 41, .09);
+    color: var(--yellow);
+  }
+}
+.branch-actions .branch-whatsapp-link:focus-visible {
+  border-color: var(--yellow);
+  background-color: rgba(253, 199, 41, .09);
+  color: var(--yellow);
+}
 
 @media (max-width: 900px) { .branch-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 520px) { .branch-grid { grid-template-columns: 1fr; } .branch-card { min-height: 190px; } }
