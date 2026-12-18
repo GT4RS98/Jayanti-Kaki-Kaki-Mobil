@@ -26,50 +26,116 @@ if (menuToggle && primaryNavigation) {
     if (event.key === "Escape") closeMenu();
   });
 
+  const desktopNavigation = window.matchMedia("(min-width: 1101px)");
   window.addEventListener("resize", () => {
-    if (window.matchMedia("(min-width: 1101px)").matches) closeMenu();
+    if (desktopNavigation.matches) closeMenu();
+    primaryNavigation.classList.remove("has-underline");
   });
 
-  // One indicator travels between desktop navigation links.
+  // A single indicator glides beneath the hovered or keyboard-focused link.
   const underlineLinks = [...primaryNavigation.querySelectorAll("a:not(.nav-cta)")];
   const underline = document.createElement("span");
   underline.className = "nav-underline";
   underline.setAttribute("aria-hidden", "true");
   primaryNavigation.append(underline);
 
+  let activeUnderlineLink = null;
   const moveUnderline = (link) => {
-    if (!window.matchMedia("(min-width: 1101px)").matches || !link) return;
+    if (!desktopNavigation.matches || !link) return;
+
     const navRect = primaryNavigation.getBoundingClientRect();
     const linkRect = link.getBoundingClientRect();
+    const x = linkRect.left - navRect.left;
+    const y = linkRect.bottom - navRect.top + 4;
+
     underline.style.width = `${linkRect.width}px`;
-    underline.style.top = `${linkRect.bottom - navRect.top + 5}px`;
-    underline.style.transform = `translateX(${linkRect.left - navRect.left}px)`;
+    underline.style.transform = `translate3d(${x}px, ${y}px, 0)`;
     primaryNavigation.classList.add("has-underline");
+    activeUnderlineLink = link;
   };
 
   underlineLinks.forEach((link) => {
-    link.addEventListener("pointerenter", () => moveUnderline(link));
+    link.addEventListener("pointerenter", (event) => {
+      if (event.pointerType !== "touch") moveUnderline(link);
+    });
     link.addEventListener("focus", () => moveUnderline(link));
   });
 
   primaryNavigation.addEventListener("pointerleave", () => {
-    primaryNavigation.classList.remove("has-underline");
+    if (!primaryNavigation.contains(document.activeElement)) {
+      primaryNavigation.classList.remove("has-underline");
+      activeUnderlineLink = null;
+    }
   });
 
   primaryNavigation.addEventListener("focusout", (event) => {
     if (!primaryNavigation.contains(event.relatedTarget)) {
       primaryNavigation.classList.remove("has-underline");
+      activeUnderlineLink = null;
     }
   });
 
   window.addEventListener("resize", () => {
-    primaryNavigation.classList.remove("has-underline");
+    if (activeUnderlineLink) moveUnderline(activeUnderlineLink);
   });
 }
 
+// Reveal content as it enters the viewport. Items are revealed again when
+// they re-enter, so the motion works in both scroll directions.
+(() => {
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduceMotion) return;
+
+  const revealGroups = [
+    [".hero-copy > *", ".hero-art"],
+    [".intro-layout > *"],
+    [".section-heading > *", ".service-card"],
+    [".principles-title > *", ".principle-list article"],
+    [".process-heading > *", ".process-steps article"],
+    [".branch-grid > .branch-card"],
+    [".contact-copy > *"]
+  ];
+
+  const revealTargets = new Set();
+  revealGroups.forEach((selectors) => {
+    selectors.forEach((selector) => {
+      document.querySelectorAll(selector).forEach((element) => revealTargets.add(element));
+    });
+  });
+
+  const targets = [...revealTargets];
+  if (!targets.length) return;
+
+  // Apply a subtle stagger within each visual group without delaying long lists.
+  revealGroups.forEach((selectors) => {
+    const group = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
+    [...new Set(group)].forEach((element, index) => {
+      element.classList.add("reveal-item");
+      element.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 85}ms`);
+    });
+  });
+
+  if (!("IntersectionObserver" in window)) {
+    targets.forEach((element) => element.classList.add("is-revealed"));
+    return;
+  }
+
+  document.documentElement.classList.add("motion-ready");
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle("is-revealed", entry.isIntersecting);
+    });
+  }, {
+    threshold: 0.12,
+    rootMargin: "0px 0px -7% 0px"
+  });
+
+  targets.forEach((element) => observer.observe(element));
+})();
+
 const yearElement = document.querySelector("[data-year]");
 if (yearElement) yearElement.textContent = String(new Date().getFullYear());
-
 
 const backToTopButton = document.querySelector(".back-to-top");
 
