@@ -23,14 +23,13 @@ if (menuToggle && primaryNavigation) {
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key === "Escape") closeMenu();
+    if (event.key === "Escape" && menuToggle.getAttribute("aria-expanded") === "true") {
+      closeMenu();
+      menuToggle.focus();
+    }
   });
 
   const desktopNavigation = window.matchMedia("(min-width: 1101px)");
-  window.addEventListener("resize", () => {
-    if (desktopNavigation.matches) closeMenu();
-    primaryNavigation.classList.remove("has-underline");
-  });
 
   // A single indicator glides beneath the hovered or keyboard-focused link.
   const underlineLinks = [...primaryNavigation.querySelectorAll("a:not(.nav-cta)")];
@@ -76,8 +75,14 @@ if (menuToggle && primaryNavigation) {
   });
 
   window.addEventListener("resize", () => {
+    if (!desktopNavigation.matches) {
+      closeMenu();
+      primaryNavigation.classList.remove("has-underline");
+      activeUnderlineLink = null;
+      return;
+    }
     if (activeUnderlineLink) moveUnderline(activeUnderlineLink);
-  });
+  }, { passive: true });
 }
 
 // Reveal content as it enters the viewport. Items are revealed again when
@@ -106,6 +111,7 @@ if (menuToggle && primaryNavigation) {
   const targets = [...revealTargets];
   if (!targets.length) return;
 
+  // Reveal motion uses CSS translate, leaving transform available for hover interactions.
   // Apply a subtle stagger within each visual group without delaying long lists.
   revealGroups.forEach((selectors) => {
     const group = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
