@@ -311,65 +311,40 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 }
 
 
-/* Interactive feedback for the two consultation and inspection article lists. */
+/* Subtle, consistent lift for consultation and inspection articles. */
 .principle-list article,
 .process-steps article {
-  position: relative;
-  isolation: isolate;
   transition:
-    transform .38s cubic-bezier(.22, 1, .36, 1),
-    background-color .32s ease,
-    border-color .32s ease;
-}
-
-.principle-list article::before,
-.process-steps article::before {
-  position: absolute;
-  z-index: -1;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: var(--yellow);
-  content: "";
-  transform: scaleY(0);
-  transform-origin: center;
-  transition: transform .38s cubic-bezier(.22, 1, .36, 1);
+    transform .58s cubic-bezier(.2, .75, .25, 1),
+    background-color .5s ease,
+    border-color .5s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .principle-list article:hover,
+  .process-steps article:hover {
+    transform: translateY(-3px);
+  }
+
   .principle-list article:hover {
-    transform: translateX(7px);
-    background-color: rgba(253, 199, 41, .075);
-    border-bottom-color: rgba(253, 199, 41, .48);
+    background-color: rgba(253, 199, 41, .055);
+    border-bottom-color: rgba(17, 17, 17, .34);
   }
 
   .process-steps article:hover {
-    transform: translateY(-5px);
     background-color: rgba(255, 255, 255, .035);
-  }
-
-  .principle-list article:hover::before,
-  .process-steps article:hover::before {
-    transform: scaleY(1);
   }
 }
 
 .principle-list article:focus-within,
 .process-steps article:focus-within {
-  background-color: rgba(253, 199, 41, .06);
-}
-
-.principle-list article:focus-within::before,
-.process-steps article:focus-within::before {
-  transform: scaleY(1);
+  background-color: rgba(253, 199, 41, .05);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .principle-list article,
-  .process-steps article,
-  .principle-list article::before,
-  .process-steps article::before {
+  .process-steps article {
     transition: none;
+    transform: none;
   }
 }
