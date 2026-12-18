@@ -36,7 +36,10 @@ Alamat, kontak cabang, dan status operasional perlu dikonfirmasi secara berkala 
 
 Buka `index.html` langsung di browser, atau jalankan server statis dari direktori proyek. Tidak diperlukan instalasi dependency.
 
-## Pemeriksaan sebelum rilis
+## Pemeriksaan otomatis dan sebelum rilis
+
+GitHub Actions menjalankan pemeriksaan sumber saat pull request dan sebelum deployment ke server. Pemeriksaan mencakup referensi aset lokal, ID dan tautan bagian halaman, atribut alt gambar, tautan eksternal, JSON-LD, keseimbangan blok CSS, serta sintaks JavaScript. Peringatan ukuran gambar ditampilkan agar aset besar dapat diprioritaskan untuk optimasi.
+
 
 - Pastikan alamat, nomor kontak, dan status setiap cabang masih benar.
 - Konfirmasi layanan yang tersedia di masing-masing cabang.
