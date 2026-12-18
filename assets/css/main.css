@@ -311,13 +311,20 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 }
 
 
-/* Subtle, consistent lift for consultation and inspection articles. */
+/* Soft, deliberate hover for consultation and inspection articles. */
 .principle-list article,
 .process-steps article {
   transition:
-    transform .58s cubic-bezier(.2, .75, .25, 1),
-    background-color .5s ease,
-    border-color .5s ease;
+    transform .85s cubic-bezier(.2, .75, .25, 1),
+    background-color .7s ease,
+    border-color .7s ease;
+}
+
+/* Keep the process steps free of decorative vertical accent strokes. */
+.process-steps article::before,
+.process-steps article::after {
+  content: none !important;
+  display: none !important;
 }
 
 @media (hover: hover) and (pointer: fine) {
