@@ -196,8 +196,10 @@ if (backToTopButton) {
       mapTitle.textContent = branchName;
       mapAddress.textContent = branchAddress;
       openMapLink.href = openUrl;
-      chatAdminLink.href = chatUrl;
-      chatAdminLink.setAttribute("aria-label", `Chat admin cabang ${branchName} melalui WhatsApp`);
+      const bookingMessage = `Halo Admin Jayanti cabang ${branchName}, saya ingin booking jadwal pemeriksaan mobil.`;
+      chatAdminLink.href = `${chatUrl}?text=${encodeURIComponent(bookingMessage)}`;
+      chatAdminLink.textContent = "Booking via WhatsApp ↗";
+      chatAdminLink.setAttribute("aria-label", `Booking melalui WhatsApp admin cabang ${branchName}`);
 
       branchButtons.forEach((item) => {
         const isActive = item === button;
