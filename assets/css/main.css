@@ -412,6 +412,29 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   font-size: 11px;
   font-weight: 800;
 }
+.branch-map-actions {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.branch-map-chat {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 40px;
+  padding: 8px 13px;
+  border: 1px solid var(--yellow);
+  background: var(--yellow);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  transition: filter .2s ease, transform .2s ease;
+}
+.branch-map-chat:hover { transform: translateY(-2px); filter: brightness(1.06); }
+.branch-map-chat:focus-visible { outline: 2px solid var(--white); outline-offset: 3px; }
 .branch-map-controls {
   display: flex;
   flex-wrap: wrap;

@@ -108,7 +108,6 @@ if (menuToggle && primaryNavigation) {
     [".section-heading > *", ".service-card"],
     [".principles-title > *", ".principle-list article"],
     [".process-heading > *", ".process-steps article"],
-    [".branch-grid > .branch-card"],
     [".contact-copy > *"]
   ];
 
@@ -182,20 +181,23 @@ if (backToTopButton) {
   const mapTitle = mapRoot.querySelector("#branch-map-title");
   const mapAddress = mapRoot.querySelector("#branch-map-address");
   const openMapLink = mapRoot.querySelector("#branch-map-open");
+  const chatAdminLink = mapRoot.querySelector("#branch-map-chat");
   const branchButtons = [...mapRoot.querySelectorAll(".branch-map-button")];
 
-  if (!mapFrame || !mapTitle || !mapAddress || !openMapLink || !branchButtons.length) return;
+  if (!mapFrame || !mapTitle || !mapAddress || !openMapLink || !chatAdminLink || !branchButtons.length) return;
 
   branchButtons.forEach((button) => {
     button.addEventListener("click", () => {
-      const { branchName, branchAddress, mapUrl, openUrl } = button.dataset;
-      if (!branchName || !branchAddress || !mapUrl || !openUrl) return;
+      const { branchName, branchAddress, mapUrl, openUrl, chatUrl } = button.dataset;
+      if (!branchName || !branchAddress || !mapUrl || !openUrl || !chatUrl) return;
 
       mapFrame.src = mapUrl;
       mapFrame.title = `Peta lokasi Jayanti Kaki Kaki cabang ${branchName}`;
       mapTitle.textContent = branchName;
       mapAddress.textContent = branchAddress;
       openMapLink.href = openUrl;
+      chatAdminLink.href = chatUrl;
+      chatAdminLink.setAttribute("aria-label", `Chat admin cabang ${branchName} melalui WhatsApp`);
 
       branchButtons.forEach((item) => {
         const isActive = item === button;
