@@ -480,3 +480,27 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   .branch-map-button { transition: none; }
 }
+
+
+/* Branch opening hours, displayed beside the selected branch details. */
+.branch-hours {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  color: var(--white);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.branch-hours-label {
+  flex-basis: 100%;
+  color: var(--yellow);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.branch-hours strong { color: var(--paper); font-weight: 800; }
+.branch-hours-closed { color: var(--yellow); font-weight: 700; }
