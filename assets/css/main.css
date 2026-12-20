@@ -502,5 +502,20 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   font-weight: 800;
   letter-spacing: .14em;
 }
+.branch-hours-note,
+.branch-hours-invite {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.75;
+}
+.branch-hours-schedule {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 7px 12px;
+}
 .branch-hours strong { color: var(--paper); font-weight: 800; }
 .branch-hours-closed { color: var(--yellow); font-weight: 700; }
+.branch-hours-invite { color: var(--paper); }
