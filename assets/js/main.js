@@ -171,3 +171,37 @@ if (backToTopButton) {
     });
   });
 }
+
+
+// Switch the embedded Google Maps view using verified Google Maps Place IDs.
+(() => {
+  const mapRoot = document.querySelector("[data-branch-map]");
+  if (!mapRoot) return;
+
+  const mapFrame = mapRoot.querySelector("#branch-map-iframe");
+  const mapTitle = mapRoot.querySelector("#branch-map-title");
+  const mapAddress = mapRoot.querySelector("#branch-map-address");
+  const openMapLink = mapRoot.querySelector("#branch-map-open");
+  const branchButtons = [...mapRoot.querySelectorAll(".branch-map-button")];
+
+  if (!mapFrame || !mapTitle || !mapAddress || !openMapLink || !branchButtons.length) return;
+
+  branchButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const { branchName, branchAddress, mapUrl, openUrl } = button.dataset;
+      if (!branchName || !branchAddress || !mapUrl || !openUrl) return;
+
+      mapFrame.src = mapUrl;
+      mapFrame.title = `Peta lokasi Jayanti Kaki Kaki cabang ${branchName}`;
+      mapTitle.textContent = branchName;
+      mapAddress.textContent = branchAddress;
+      openMapLink.href = openUrl;
+
+      branchButtons.forEach((item) => {
+        const isActive = item === button;
+        item.classList.toggle("is-active", isActive);
+        item.setAttribute("aria-pressed", String(isActive));
+      });
+    });
+  });
+})();
