@@ -102,7 +102,7 @@ def validate_sitemap(html: str) -> None:
         return
 
     canonical_match = re.search(
-        r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']([^"\\']+)["\\'])[^>]*>',
+        r"<link\b(?=[^>]*\brel=[""']canonical[""'])(?=[^>]*\bhref=[""']([^""']+)[""'])[^>]*>",
         html,
         flags=re.IGNORECASE,
     )
@@ -147,10 +147,10 @@ def main() -> int:
     parser.feed(html)
     parser.close()
 
-    if not re.search(r"<html\\b[^>]*\\blang=[\\\"']id[\\\"']", html, re.IGNORECASE):
+    if not re.search(r'<html\b[^>]*\blang=["\']id["\']', html, re.IGNORECASE):
         fail('The root HTML element must declare lang="id"')
 
-    if not re.search(r"<title>\\s*[^<]+\\s*</title>", html, re.IGNORECASE):
+    if not re.search(r"<title>\s*[^<]+\s*</title>", html, re.IGNORECASE):
         fail("A non-empty page title is required")
 
     if parser.tag_counts["h1"] != 1:
@@ -183,7 +183,7 @@ def main() -> int:
             fail(f"Missing local {tag} asset: {raw_path}")
 
     json_ld_blocks = re.findall(
-        r"<script\\b(?=[^>]*type=[\\\"']application/ld\\+json[\\\"'])[^>]*>(.*?)</script>",
+        r"<script\b(?=[^>]*type=[\"']application/ld\+json[\"'])[^>]*>(.*?)</script>",
         html,
         flags=re.IGNORECASE | re.DOTALL,
     )
@@ -203,7 +203,7 @@ def main() -> int:
         fail("assets/css/main.css is missing")
     else:
         css = CSS_FILE.read_text(encoding="utf-8")
-        clean_css = re.sub(r"/\\*.*?\\*/", "", css, flags=re.DOTALL)
+        clean_css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
         if clean_css.count("{") != clean_css.count("}"):
             fail("CSS block braces are unbalanced")
 
