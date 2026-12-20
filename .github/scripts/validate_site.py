@@ -102,7 +102,7 @@ def validate_sitemap(html: str) -> None:
         return
 
     canonical_match = re.search(
-        r"<link\b(?=[^>]*\brel=[""']canonical[""'])(?=[^>]*\bhref=[""']([^""']+)[""'])[^>]*>",
+        r'<link\b[^>]*rel="canonical"[^>]*href="([^"]+)"[^>]*>',
         html,
         flags=re.IGNORECASE,
     )
