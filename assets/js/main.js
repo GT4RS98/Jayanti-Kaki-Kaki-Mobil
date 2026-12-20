@@ -189,7 +189,7 @@ if (backToTopButton) {
   const branchHeader = mapRoot.querySelector(".branch-map-header");
   const branchHeaderBackgrounds = {
     Antasari: "",
-    "Jati Padang": "",
+    "Jati Padang": "https://asset.kompas.com/crops/17xVVxzeSmWtLELCS9LBc2yDvhQ=/0x27:3264x2203/750x500/data/photo/2025/06/27/685deecabdf18.jpg",
     Kalimalang: "",
     Cilenggang: ""
   };
