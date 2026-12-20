@@ -178,7 +178,7 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   .process-steps article, .process-steps article + article { min-height: auto; padding: 22px 0; border-left: 0; border-bottom: 1px solid var(--line); }
   .process-steps article > span { margin-bottom: 14px; }
   .contact { padding: 54px 0; }
-  .contact-panel { grid-template-columns: 1fr; gap: 0; padding: 38px 28px; }
+  .contact-panel { padding: 38px 28px; }
   .footer-main { min-height: auto; grid-template-columns: minmax(0, 1fr) auto; row-gap: 20px; padding-top: 35px; padding-bottom: 30px; }
   .footer-social-links { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
 }
@@ -245,11 +245,6 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 @media (min-width: 1101px) {
   .primary-nav .nav-underline { display: block; }
 }
-@media (max-width: 1100px) {
-  .primary-nav .nav-underline { display: none; }
-}
-
-
 /* Floating back-to-top control, matched to the Jayanti yellow and black palette. */
 .back-to-top {
   position: fixed;
