@@ -186,11 +186,32 @@ if (backToTopButton) {
 
   if (!mapFrame || !mapTitle || !mapAddress || !openMapLink || !chatAdminLink || !branchButtons.length) return;
 
+  const branchHeader = mapRoot.querySelector(".branch-map-header");
+  const branchHeaderBackgrounds = {
+    Antasari: "",
+    "Jati Padang": "",
+    Kalimalang: "",
+    Cilenggang: ""
+  };
+  const updateBranchHeaderBackground = (branchName) => {
+    if (!branchHeader) return;
+    const imageUrl = branchHeaderBackgrounds[branchName] || "";
+    if (imageUrl) {
+      branchHeader.style.setProperty("--branch-header-background", `url(${JSON.stringify(imageUrl)})`);
+    } else {
+      branchHeader.style.removeProperty("--branch-header-background");
+    }
+    branchHeader.dataset.branch = branchName;
+  };
+
+  updateBranchHeaderBackground(mapTitle.textContent.trim());
+
   branchButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const { branchName, branchAddress, mapUrl, openUrl, chatUrl } = button.dataset;
       if (!branchName || !branchAddress || !mapUrl || !openUrl || !chatUrl) return;
 
+      updateBranchHeaderBackground(branchName);
       mapFrame.src = mapUrl;
       mapFrame.title = `Peta lokasi Jayanti Kaki Kaki cabang ${branchName}`;
       mapTitle.textContent = branchName;

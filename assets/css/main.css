@@ -519,3 +519,38 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 .branch-hours strong { color: var(--paper); font-weight: 800; }
 .branch-hours-closed { color: var(--yellow); font-weight: 700; }
 .branch-hours-invite { color: var(--paper); }
+
+
+/* Branch map header backgrounds: image URLs are intentionally empty until supplied. */
+.branch-map-header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 24px;
+  border: 1px solid var(--line);
+  background-color: var(--ink-card);
+  background-image:
+    linear-gradient(rgba(0, 0, 0, .35), rgba(0, 0, 0, .35)),
+    var(--branch-header-background, linear-gradient(145deg, rgba(255, 255, 255, .06), transparent 70%));
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: border-color .25s ease, background-color .25s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .branch-map-header:hover {
+    border-color: rgba(253, 199, 41, .38);
+    background-image:
+      linear-gradient(rgba(0, 0, 0, .40), rgba(0, 0, 0, .40)),
+      var(--branch-header-background, linear-gradient(145deg, rgba(255, 255, 255, .06), transparent 70%));
+  }
+}
+
+@media (max-width: 720px) {
+  .branch-map-header { padding: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branch-map-header { transition: none; }
+}
