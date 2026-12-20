@@ -189,9 +189,9 @@ if (backToTopButton) {
   const branchHeader = mapRoot.querySelector(".branch-map-header");
   const branchHeaderBackgrounds = {
     Antasari: "https://github.com/GT4RS98/Jayanti-Management/blob/main/isometric-icons-3840x2160-25871.png?raw=true",
-    "Jati Padang": "https://github.com/GT4RS98/Jayanti-Management/blob/main/isometric-icons-3840x2160-25871.png?raw=true",
-    Kalimalang: "https://github.com/GT4RS98/Jayanti-Management/blob/main/isometric-icons-3840x2160-25871.png?raw=true",
-    Cilenggang: "https://github.com/GT4RS98/Jayanti-Management/blob/main/isometric-icons-3840x2160-25871.png?raw=true"
+    "Jati Padang": "",
+    Kalimalang: "",
+    Cilenggang: ""
   };
   const updateBranchHeaderBackground = (branchName) => {
     if (!branchHeader) return;
