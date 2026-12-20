@@ -6,6 +6,7 @@ from __future__ import annotations
 import json
 import re
 import sys
+import xml.etree.ElementTree as ET
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -15,6 +16,8 @@ ROOT = Path(__file__).resolve().parents[2]
 HTML_FILE = ROOT / "index.html"
 CSS_FILE = ROOT / "assets" / "css" / "main.css"
 JS_FILE = ROOT / "assets" / "js" / "main.js"
+ROBOTS_FILE = ROOT / "robots.txt"
+SITEMAP_FILE = ROOT / "sitemap.xml"
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -74,6 +77,66 @@ def fail(message: str) -> None:
     errors.append(message)
 
 
+def validate_sitemap(html: str) -> None:
+    if not SITEMAP_FILE.is_file():
+        fail("sitemap.xml is missing")
+        return
+
+    try:
+        root = ET.parse(SITEMAP_FILE).getroot()
+    except ET.ParseError as exc:
+        fail(f"sitemap.xml is not valid XML: {exc}")
+        return
+
+    namespace = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+    if root.tag != f"{namespace}urlset":
+        fail("sitemap.xml must use the Sitemap Protocol urlset root element")
+        return
+
+    locations = [
+        (element.text or "").strip()
+        for element in root.findall(f"{namespace}url/{namespace}loc")
+    ]
+    if not locations:
+        fail("sitemap.xml must contain at least one non-empty loc entry")
+        return
+
+    canonical_match = re.search(
+        r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']([^"\\']+)["\\'])[^>]*>',
+        html,
+        flags=re.IGNORECASE,
+    )
+    canonical_host = urlsplit(canonical_match.group(1)).netloc if canonical_match else ""
+
+    seen: set[str] = set()
+    for location in locations:
+        parsed = urlsplit(location)
+        if parsed.scheme != "https" or not parsed.netloc:
+            fail(f"Sitemap URL must be an absolute HTTPS URL: {location or '(empty)'}")
+            continue
+        if canonical_host and parsed.netloc != canonical_host:
+            fail(f"Sitemap URL host does not match the canonical host: {location}")
+        if location in seen:
+            fail(f"Duplicate URL in sitemap.xml: {location}")
+        seen.add(location)
+
+
+def validate_robots() -> None:
+    if not ROBOTS_FILE.is_file():
+        fail("robots.txt is missing")
+        return
+
+    sitemap_urls = []
+    for line in ROBOTS_FILE.read_text(encoding="utf-8").splitlines():
+        directive, separator, value = line.partition(":")
+        if separator and directive.strip().lower() == "sitemap":
+            sitemap_urls.append(value.strip())
+
+    expected_url = "https://jayantikakikaki.my.id/sitemap.xml"
+    if expected_url not in sitemap_urls:
+        fail(f"robots.txt must declare Sitemap: {expected_url}")
+
+
 def main() -> int:
     if not HTML_FILE.is_file():
         fail("index.html is missing")
@@ -84,10 +147,10 @@ def main() -> int:
     parser.feed(html)
     parser.close()
 
-    if not re.search(r"<html\b[^>]*\blang=[\"']id[\"']", html, re.IGNORECASE):
-        fail("The root HTML element must declare lang=\"id\"")
+    if not re.search(r"<html\\b[^>]*\\blang=[\\\"']id[\\\"']", html, re.IGNORECASE):
+        fail('The root HTML element must declare lang="id"')
 
-    if not re.search(r"<title>\s*[^<]+\s*</title>", html, re.IGNORECASE):
+    if not re.search(r"<title>\\s*[^<]+\\s*</title>", html, re.IGNORECASE):
         fail("A non-empty page title is required")
 
     if parser.tag_counts["h1"] != 1:
@@ -120,7 +183,7 @@ def main() -> int:
             fail(f"Missing local {tag} asset: {raw_path}")
 
     json_ld_blocks = re.findall(
-        r"<script\b(?=[^>]*type=[\"']application/ld\+json[\"'])[^>]*>(.*?)</script>",
+        r"<script\\b(?=[^>]*type=[\\\"']application/ld\\+json[\\\"'])[^>]*>(.*?)</script>",
         html,
         flags=re.IGNORECASE | re.DOTALL,
     )
@@ -133,12 +196,14 @@ def main() -> int:
     if not json_ld_blocks:
         warnings.append("No JSON-LD structured data block was found")
 
+    validate_sitemap(html)
+    validate_robots()
+
     if not CSS_FILE.is_file():
         fail("assets/css/main.css is missing")
     else:
         css = CSS_FILE.read_text(encoding="utf-8")
-        # Strip comments and quoted strings before checking block delimiters.
-        clean_css = re.sub(r"/\*.*?\*/", "", css, flags=re.DOTALL)
+        clean_css = re.sub(r"/\\*.*?\\*/", "", css, flags=re.DOTALL)
         if clean_css.count("{") != clean_css.count("}"):
             fail("CSS block braces are unbalanced")
 
