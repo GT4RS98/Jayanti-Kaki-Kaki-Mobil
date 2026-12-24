@@ -32,7 +32,11 @@ Alamat, kontak cabang, dan status operasional perlu dikonfirmasi secara berkala 
 - Foto cabang dapat disimpan di `assets/images/branches/` setelah foto final tersedia.
 - Background contact panel sengaja memakai gradient bawaan; URL gambar belum ditentukan.
 
-## Mengelola promo\n\nEdit `assets/data/promotions.json` untuk menambah atau memperbarui poster. Gunakan status `draft` saat materi belum siap. Promo hanya tampil jika status `active`, tanggal mulai dan akhir valid, serta hari ini berada dalam periode tersebut. Isi judul, deskripsi, URL poster, cabang yang berlaku, dan syarat & ketentuan sebelum mengaktifkan promo. Notifikasi kecil akan muncul otomatis saat setidaknya satu promo aktif; pengunjung dapat menutupnya hingga sesi browser berakhir.\n\n## Menjalankan secara lokal
+## Mengelola promo
+
+Edit `assets/data/promotions.json` untuk menambah atau memperbarui poster. Gunakan status `draft` saat materi belum siap. Promo hanya tampil jika status `active`, tanggal mulai dan akhir valid, serta hari ini berada dalam periode tersebut. Isi judul, deskripsi, URL poster, cabang yang berlaku, dan syarat & ketentuan sebelum mengaktifkan promo. Notifikasi kecil akan muncul otomatis saat setidaknya satu promo aktif; pengunjung dapat menutupnya hingga sesi browser berakhir.
+
+## Menjalankan secara lokal
 
 Buka `index.html` langsung di browser, atau jalankan server statis dari direktori proyek. Tidak diperlukan instalasi dependency.
 
