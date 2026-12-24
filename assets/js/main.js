@@ -230,3 +230,142 @@ if (backToTopButton) {
     });
   });
 })();
+
+
+// Promo carousel and compact announcement. Only explicitly active, dated
+// promotions are published; draft records remain invisible to visitors.
+(() => {
+  const section = document.querySelector("#promo");
+  const track = document.querySelector("[data-promo-track]");
+  const emptyState = document.querySelector("[data-promo-empty]");
+  const controls = document.querySelector("[data-promo-controls]");
+  const disclaimer = document.querySelector("[data-promo-disclaimer]");
+  const notice = document.querySelector("[data-promo-notice]");
+  if (!section || !track || !emptyState || !controls || !notice) return;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const isValidDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value || "");
+  const isCurrentPromotion = (promo) => {
+    if (!promo || promo.status !== "active" || !isValidDate(promo.startDate) || !isValidDate(promo.endDate)) return false;
+    const start = new Date(`${promo.startDate}T00:00:00`);
+    const end = new Date(`${promo.endDate}T23:59:59`);
+    return !Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime()) && start <= today && end >= today && end >= start;
+  };
+
+  const makeElement = (tag, className, text) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+  };
+
+  const formatDate = (value) => new Intl.DateTimeFormat("id-ID", {
+    day: "numeric", month: "long", year: "numeric"
+  }).format(new Date(`${value}T00:00:00`));
+
+  const renderPromotion = (promo) => {
+    const card = makeElement("article", "promo-card");
+    const imageLink = makeElement("a", "promo-card-image-link");
+    imageLink.href = promo.image;
+    imageLink.target = "_blank";
+    imageLink.rel = "noopener noreferrer";
+    imageLink.setAttribute("aria-label", `Buka poster ${promo.title}`);
+
+    const image = makeElement("img", "promo-card-image");
+    image.src = promo.image;
+    image.alt = promo.imageAlt || `Poster ${promo.title} Jayanti Kaki Kaki Mobil`;
+    image.loading = "lazy";
+    image.decoding = "async";
+    imageLink.append(image);
+    card.append(imageLink);
+
+    const content = makeElement("div", "promo-card-content");
+    content.append(makeElement("p", "promo-card-eyebrow", "PROMO JAYANTI"));
+    content.append(makeElement("h3", "promo-card-title", promo.title));
+    if (promo.description) content.append(makeElement("p", "promo-card-description", promo.description));
+
+    const dateText = `Berlaku ${formatDate(promo.startDate)} – ${formatDate(promo.endDate)}`;
+    content.append(makeElement("p", "promo-card-date", dateText));
+    if (Array.isArray(promo.branches) && promo.branches.length) {
+      content.append(makeElement("p", "promo-card-branches", `Cabang: ${promo.branches.join(", ")}`));
+    }
+
+    const details = makeElement("details", "promo-terms");
+    const summary = makeElement("summary", "", "Syarat & Ketentuan");
+    details.append(summary);
+    const terms = makeElement("ul", "promo-terms-list");
+    (Array.isArray(promo.terms) && promo.terms.length ? promo.terms : ["Hubungi admin Jayanti untuk memastikan ketentuan promo sebelum melakukan pemesanan."]).forEach((term) => {
+      terms.append(makeElement("li", "", String(term)));
+    });
+    details.append(terms);
+    content.append(details);
+
+    const claim = makeElement("a", "promo-claim", "Tanya Admin ↗");
+    const message = `Halo Admin Jayanti, saya ingin bertanya tentang promo: ${promo.title}.`;
+    claim.href = `https://wa.me/6281908335809?text=${encodeURIComponent(message)}`;
+    claim.target = "_blank";
+    claim.rel = "noopener noreferrer";
+    content.append(claim);
+    card.append(content);
+    return card;
+  };
+
+  const closeButton = notice.querySelector("[data-promo-notice-close]");
+  const noticeText = notice.querySelector("[data-promo-notice-text]");
+  const noticeLink = notice.querySelector("[data-promo-notice-link]");
+  const noticeDismissedKey = "jayanti-promo-notice-dismissed";
+  closeButton?.addEventListener("click", () => {
+    notice.hidden = true;
+    try { sessionStorage.setItem(noticeDismissedKey, "1"); } catch (_) {}
+  });
+  noticeLink?.addEventListener("click", () => {
+    section.scrollIntoView({
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      block: "start"
+    });
+  });
+
+  const moveTrack = (direction) => {
+    const card = track.querySelector(".promo-card");
+    if (!card) return;
+    const gap = Number.parseFloat(getComputedStyle(track).columnGap) || 20;
+    track.scrollBy({
+      left: direction * (card.getBoundingClientRect().width + gap),
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"
+    });
+  };
+  controls.querySelector("[data-promo-prev]")?.addEventListener("click", () => moveTrack(-1));
+  controls.querySelector("[data-promo-next]")?.addEventListener("click", () => moveTrack(1));
+
+  fetch("./assets/data/promotions.json", { cache: "no-cache" })
+    .then((response) => {
+      if (!response.ok) throw new Error("Promo data could not be loaded");
+      return response.json();
+    })
+    .then((data) => {
+      const promotions = Array.isArray(data.promotions) ? data.promotions.filter(isCurrentPromotion) : [];
+      promotions.sort((a, b) => (a.priority || 0) - (b.priority || 0));
+      if (!promotions.length) {
+        emptyState.hidden = false;
+        return;
+      }
+
+      emptyState.hidden = true;
+      controls.hidden = promotions.length < 2;
+      disclaimer.hidden = false;
+      promotions.forEach((promo) => track.append(renderPromotion(promo)));
+
+      const firstPromo = promotions[0];
+      if (noticeText) noticeText.textContent = promotions.length === 1
+        ? firstPromo.title
+        : `${promotions.length} penawaran sedang berlangsung`;
+      let dismissed = false;
+      try { dismissed = sessionStorage.getItem(noticeDismissedKey) === "1"; } catch (_) {}
+      notice.hidden = dismissed;
+    })
+    .catch((error) => {
+      console.warn("Promo Jayanti tidak dapat dimuat:", error);
+      emptyState.hidden = false;
+    });
+})();

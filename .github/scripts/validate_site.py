@@ -18,6 +18,7 @@ CSS_FILE = ROOT / "assets" / "css" / "main.css"
 JS_FILE = ROOT / "assets" / "js" / "main.js"
 ROBOTS_FILE = ROOT / "robots.txt"
 SITEMAP_FILE = ROOT / "sitemap.xml"
+PROMOTIONS_FILE = ROOT / "assets" / "data" / "promotions.json"
 
 errors: list[str] = []
 warnings: list[str] = []
@@ -198,6 +199,27 @@ def main() -> int:
 
     validate_sitemap(html)
     validate_robots()
+
+    if not PROMOTIONS_FILE.is_file():
+        fail("assets/data/promotions.json is missing")
+    else:
+        try:
+            promo_data = json.loads(PROMOTIONS_FILE.read_text(encoding="utf-8"))
+            promotions = promo_data.get("promotions") if isinstance(promo_data, dict) else None
+            if not isinstance(promotions, list):
+                fail("promotions.json must contain a promotions array")
+            else:
+                for index, promotion in enumerate(promotions, start=1):
+                    if not isinstance(promotion, dict):
+                        fail(f"Promotion {index} must be an object")
+                        continue
+                    if promotion.get("status") == "active":
+                        required = ("title", "image", "startDate", "endDate")
+                        missing = [field for field in required if not promotion.get(field)]
+                        if missing:
+                            fail(f"Active promotion {index} is missing: " + ", ".join(missing))
+        except (json.JSONDecodeError, OSError) as exc:
+            fail(f"promotions.json is invalid: {exc}")
 
     if not CSS_FILE.is_file():
         fail("assets/css/main.css is missing")

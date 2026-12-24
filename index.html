@@ -25,7 +25,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/css/main.css?v=20261224-80">
+  <link rel="stylesheet" href="./assets/css/main.css?v=20261224-81">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -81,7 +81,7 @@
     ]
   }
   </script>
-  <script src="./assets/js/main.js?v=20261220-78" defer></script>
+  <script src="./assets/js/main.js?v=20261224-81" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
@@ -101,6 +101,7 @@
         <a href="#beranda">Beranda</a>
         <a href="#pendekatan">Keunggulan</a>
         <a href="#layanan">Pelayanan</a>
+        <a href="#promo">Promo</a>
         <a href="#proses">Proses Konsultasi & Pemeriksaan</a>
         <a href="#cabang">Cabang Jayanti</a>
         <a class="nav-cta" href="#site-footer">Hubungi Kami <span aria-hidden="true">↗</span></a>
@@ -168,6 +169,25 @@
             <p>Pemeriksaan komponen roda dan rem, seperti bearing, as roda, kampas rem, kaliper, dan disc brake.</p>
           </article>
         </div>
+      </div>
+    </section>
+
+    <section class="promotions section" id="promo" aria-labelledby="promo-title">
+      <div class="container">
+        <div class="promo-heading">
+          <div>
+            <p class="eyebrow"><span></span> PENAWARAN JAYANTI</p>
+            <h2 id="promo-title">Promo &amp; <em>Penawaran.</em></h2>
+            <p class="promo-intro">Temukan penawaran terbaru dari Jayanti Kaki Kaki Mobil. Geser poster untuk melihat promo lainnya.</p>
+          </div>
+          <div class="promo-controls" data-promo-controls hidden>
+            <button class="promo-arrow" type="button" data-promo-prev aria-label="Lihat promo sebelumnya">←</button>
+            <button class="promo-arrow" type="button" data-promo-next aria-label="Lihat promo berikutnya">→</button>
+          </div>
+        </div>
+        <div class="promo-track" data-promo-track aria-label="Daftar poster promo" tabindex="0"></div>
+        <p class="promo-empty" data-promo-empty>Informasi promo terbaru akan ditampilkan di sini. Pantau halaman ini untuk penawaran dari Jayanti.</p>
+        <p class="promo-disclaimer" data-promo-disclaimer hidden>Periode, cabang yang berpartisipasi, dan ketentuan dapat berbeda pada setiap promo. Silakan konfirmasi kepada admin sebelum melakukan pemesanan.</p>
       </div>
     </section>
 
@@ -266,6 +286,15 @@
     </div>
     <div class="container footer-bottom"><span>© <span data-year>2026</span> Jayanti Kaki Kaki Mobil.</span></div>
   </footer>
+
+  <aside class="promo-notice" data-promo-notice hidden aria-label="Informasi promo terbaru">
+    <a class="promo-notice-link" href="#promo" data-promo-notice-link>
+      <span class="promo-notice-icon" aria-hidden="true">%</span>
+      <span class="promo-notice-copy"><strong>Promo terbaru</strong><small data-promo-notice-text>Lihat penawaran Jayanti</small></span>
+      <span class="promo-notice-arrow" aria-hidden="true">↗</span>
+    </a>
+    <button class="promo-notice-close" type="button" data-promo-notice-close aria-label="Tutup notifikasi promo">×</button>
+  </aside>
 
   <button class="back-to-top" type="button" aria-label="Kembali ke atas" title="Kembali ke atas">
     <span aria-hidden="true">↑</span>
