@@ -127,7 +127,7 @@ if (menuToggle && primaryNavigation) {
     const group = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
     [...new Set(group)].forEach((element, index) => {
       element.classList.add("reveal-item");
-      element.style.setProperty("--reveal-delay", `${Math.min(index, 4) * 85}ms`);
+      element.style.setProperty("--reveal-delay", `${Math.min(index, 3) * 55}ms`);
     });
   });
 
@@ -140,11 +140,16 @@ if (menuToggle && primaryNavigation) {
 
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
-      entry.target.classList.toggle("is-revealed", entry.isIntersecting);
+      const target = entry.target;
+      if (entry.isIntersecting) {
+        target.classList.add("is-revealed");
+      } else {
+        target.classList.remove("is-revealed");
+      }
     });
   }, {
-    threshold: 0.12,
-    rootMargin: "0px 0px -7% 0px"
+    threshold: 0.06,
+    rootMargin: "0px 0px -4% 0px"
   });
 
   targets.forEach((element) => observer.observe(element));
