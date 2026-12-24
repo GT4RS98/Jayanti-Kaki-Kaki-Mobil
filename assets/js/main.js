@@ -266,47 +266,43 @@ if (backToTopButton) {
 
   const renderPromotion = (promo) => {
     const card = makeElement("article", "promo-card");
-    const imageLink = makeElement("a", "promo-card-image-link");
-    imageLink.href = promo.image;
-    imageLink.target = "_blank";
-    imageLink.rel = "noopener noreferrer";
-    imageLink.setAttribute("aria-label", `Buka poster ${promo.title}`);
+    const posters = makeElement("div", "promo-card-posters");
 
-    const image = makeElement("img", "promo-card-image");
-    image.src = promo.image;
-    image.alt = promo.imageAlt || `Poster ${promo.title} Jayanti Kaki Kaki Mobil`;
-    image.loading = "lazy";
-    image.decoding = "async";
-    imageLink.append(image);
-    card.append(imageLink);
+    const addPoster = (source, label, alt) => {
+      if (!source) return;
+      const posterLink = makeElement("a", "promo-card-poster");
+      posterLink.href = source;
+      posterLink.target = "_blank";
+      posterLink.rel = "noopener noreferrer";
+      posterLink.setAttribute("aria-label", `Buka poster ${label}: ${promo.title}`);
+
+      const posterImage = makeElement("img", "promo-card-image");
+      posterImage.src = source;
+      posterImage.alt = alt;
+      posterImage.loading = "lazy";
+      posterImage.decoding = "async";
+      posterLink.append(posterImage);
+      posterLink.append(makeElement("span", "promo-card-poster-label", label));
+      posters.append(posterLink);
+    };
+
+    addPoster(promo.image, "PROMO", promo.imageAlt || `Poster ${promo.title} Jayanti Kaki Kaki Mobil`);
+    addPoster(promo.termsImage, "SYARAT & KETENTUAN", `Poster syarat dan ketentuan ${promo.title}`);
+    card.append(posters);
 
     const content = makeElement("div", "promo-card-content");
     content.append(makeElement("p", "promo-card-eyebrow", "PROMO JAYANTI"));
     content.append(makeElement("h3", "promo-card-title", promo.title));
-    if (promo.description) content.append(makeElement("p", "promo-card-description", promo.description));
 
     const dateText = `Berlaku ${formatDate(promo.startDate)} – ${formatDate(promo.endDate)}`;
     content.append(makeElement("p", "promo-card-date", dateText));
-    if (Array.isArray(promo.branches) && promo.branches.length) {
-      content.append(makeElement("p", "promo-card-branches", `Cabang: ${promo.branches.join(", ")}`));
-    }
 
-    const details = makeElement("details", "promo-terms");
-    const summary = makeElement("summary", "", "Syarat & Ketentuan");
-    details.append(summary);
-    const terms = makeElement("ul", "promo-terms-list");
-    (Array.isArray(promo.terms) && promo.terms.length ? promo.terms : ["Hubungi admin Jayanti untuk memastikan ketentuan promo sebelum melakukan pemesanan."]).forEach((term) => {
-      terms.append(makeElement("li", "", String(term)));
-    });
-    details.append(terms);
-    content.append(details);
-
-    const claim = makeElement("a", "promo-claim", "Tanya Admin ↗");
-    const message = `Halo Admin Jayanti, saya ingin bertanya tentang promo: ${promo.title}.`;
-    claim.href = `https://wa.me/6281908335809?text=${encodeURIComponent(message)}`;
-    claim.target = "_blank";
-    claim.rel = "noopener noreferrer";
-    content.append(claim);
+    const moreInfo = makeElement("a", "promo-claim", "Info Lebih Lanjut ↗");
+    moreInfo.href = promo.termsImage || promo.image;
+    moreInfo.target = "_blank";
+    moreInfo.rel = "noopener noreferrer";
+    moreInfo.setAttribute("aria-label", `Lihat informasi lengkap ${promo.title}`);
+    content.append(moreInfo);
     card.append(content);
     return card;
   };
