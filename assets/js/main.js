@@ -287,6 +287,9 @@ if (backToTopButton) {
 
     const dateText = `Berlaku ${formatDate(promo.startDate)} – ${formatDate(promo.endDate)}`;
     content.append(makeElement("p", "promo-card-date", dateText));
+    if (Array.isArray(promo.branches) && promo.branches.length) {
+      content.append(makeElement("p", "promo-card-branches", `Cabang: ${promo.branches.join(", ")}`));
+    }
 
     const details = makeElement("details", "promo-terms");
     const summary = makeElement("summary", "", "Syarat & Ketentuan");
