@@ -214,7 +214,7 @@ def main() -> int:
                         fail(f"Promotion {index} must be an object")
                         continue
                     if promotion.get("status") == "active":
-                        required = ("title", "image", "startDate", "endDate")
+                        required = ("title", "image", "termsImage", "startDate", "endDate")
                         missing = [field for field in required if not promotion.get(field)]
                         if missing:
                             fail(f"Active promotion {index} is missing: " + ", ".join(missing))
