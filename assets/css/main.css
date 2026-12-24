@@ -601,3 +601,27 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
   .promo-arrow, .promo-card-image, .promo-claim, .promo-track { scroll-behavior: auto; transition: none; }
 }
 
+
+
+/* Accessible typography: descriptive copy stays readable on every screen. */
+p:not(.eyebrow) {
+  font-size: max(14px, 1em) !important;
+}
+
+/* Consistent responsive heading hierarchy across all sections. */
+h1 {
+  font-size: clamp(38px, 5.2vw, 68px) !important;
+}
+
+h2 {
+  font-size: clamp(30px, 4vw, 54px) !important;
+}
+
+h3 {
+  font-size: clamp(16px, 1.45vw + 10px, 22px) !important;
+}
+
+/* The compact promo notice also contains descriptive copy. */
+.promo-notice-copy small {
+  font-size: 14px;
+}
