@@ -603,3 +603,5 @@ h1 em, h2 em { color: var(--yellow); font-style: normal; }
 @media (prefers-reduced-motion: reduce) {
   .promo-arrow, .promo-card-image, .promo-claim, .promo-track { scroll-behavior: auto; transition: none; }
 }
+
+.promo-card-branches { margin: -4px 0 14px; color: rgba(255,255,255,.72); font-size: 12px; }
