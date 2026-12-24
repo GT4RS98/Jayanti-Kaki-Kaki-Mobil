@@ -96,12 +96,10 @@ if (menuToggle && primaryNavigation) {
   }, { passive: true });
 }
 
-// Reveal content as it enters the viewport. Items are revealed again when
-// they re-enter, so the motion works in both scroll directions.
+// Calm, one-way reveal: each element animates once when it first enters view.
+// Keeping the revealed state avoids flicker when the user scrolls back and forth.
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduceMotion) return;
-
   const revealGroups = [
     [".hero-copy > *", ".hero-art"],
     [".intro-layout > *"],
@@ -111,45 +109,34 @@ if (menuToggle && primaryNavigation) {
     [".contact-copy > *"]
   ];
 
-  const revealTargets = new Set();
+  const targets = new Set();
   revealGroups.forEach((selectors) => {
-    selectors.forEach((selector) => {
-      document.querySelectorAll(selector).forEach((element) => revealTargets.add(element));
+    const group = [...new Set(selectors.flatMap((selector) => [...document.querySelectorAll(selector)]))];
+    group.forEach((element, index) => {
+      targets.add(element);
+      if (!reduceMotion) {
+        element.classList.add("reveal-item");
+        element.style.setProperty("--reveal-delay", `${Math.min(index, 3) * 70}ms`);
+      }
     });
   });
 
-  const targets = [...revealTargets];
-  if (!targets.length) return;
-
-  // Reveal motion uses CSS translate, leaving transform available for hover interactions.
-  // Apply a subtle stagger within each visual group without delaying long lists.
-  revealGroups.forEach((selectors) => {
-    const group = selectors.flatMap((selector) => [...document.querySelectorAll(selector)]);
-    [...new Set(group)].forEach((element, index) => {
-      element.classList.add("reveal-item");
-      element.style.setProperty("--reveal-delay", `${Math.min(index, 3) * 55}ms`);
-    });
-  });
-
-  if (!("IntersectionObserver" in window)) {
+  if (!targets.size) return;
+  if (reduceMotion || !("IntersectionObserver" in window)) {
     targets.forEach((element) => element.classList.add("is-revealed"));
     return;
   }
 
   document.documentElement.classList.add("motion-ready");
-
-  const observer = new IntersectionObserver((entries) => {
+  const observer = new IntersectionObserver((entries, activeObserver) => {
     entries.forEach((entry) => {
-      const target = entry.target;
-      if (entry.isIntersecting) {
-        target.classList.add("is-revealed");
-      } else {
-        target.classList.remove("is-revealed");
-      }
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-revealed");
+      activeObserver.unobserve(entry.target);
     });
   }, {
-    threshold: 0.06,
-    rootMargin: "0px 0px -4% 0px"
+    threshold: 0.08,
+    rootMargin: "0px 0px -8% 0px"
   });
 
   targets.forEach((element) => observer.observe(element));
