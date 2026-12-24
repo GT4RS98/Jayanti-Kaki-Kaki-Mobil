@@ -349,7 +349,7 @@ if (backToTopButton) {
 
       emptyState.hidden = true;
       controls.hidden = promotions.length < 2;
-      disclaimer.hidden = false;
+      if (disclaimer) disclaimer.hidden = false;
       promotions.forEach((promo) => track.append(renderPromotion(promo)));
 
       const firstPromo = promotions[0];
