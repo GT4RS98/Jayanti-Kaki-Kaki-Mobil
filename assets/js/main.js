@@ -104,9 +104,12 @@ if (menuToggle && primaryNavigation) {
     [".hero-copy > *", ".hero-art"],
     [".intro-layout > *"],
     [".section-heading > *", ".service-card"],
+    [".promo-heading > *"],
     [".principles-title > *", ".principle-list article"],
     [".process-heading > *", ".process-steps article"],
-    [".contact-copy > *"]
+    [".branch-map"],
+    [".contact-copy > *"],
+    [".footer-main > *"]
   ];
 
   const targets = new Set();
@@ -179,20 +182,9 @@ if (backToTopButton) {
   if (!mapFrame || !mapTitle || !mapAddress || !openMapLink || !chatAdminLink || !branchButtons.length) return;
 
   const branchHeader = mapRoot.querySelector(".branch-map-header");
-  const branchHeaderBackgrounds = {
-    Antasari: "https://github.com/GT4RS98/Jayanti-Management/blob/main/isometric-icons-3840x2160-25871.png?raw=true",
-    "Jati Padang": "",
-    Kalimalang: "",
-    Cilenggang: ""
-  };
   const updateBranchHeaderBackground = (branchName) => {
     if (!branchHeader) return;
-    const imageUrl = branchHeaderBackgrounds[branchName] || "";
-    if (imageUrl) {
-      branchHeader.style.setProperty("--branch-header-background", `url(${JSON.stringify(imageUrl)})`);
-    } else {
-      branchHeader.style.removeProperty("--branch-header-background");
-    }
+    branchHeader.style.removeProperty("--branch-header-background");
     branchHeader.dataset.branch = branchName;
   };
 
