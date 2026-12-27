@@ -1217,3 +1217,40 @@ button { touch-action: manipulation; }
     padding-block: 48px;
   }
 }
+
+
+/* Compact section rhythm and reliable sticky-header anchor positioning. */
+html {
+  scroll-padding-top: 90px;
+}
+
+section[id],
+.site-footer[id] {
+  scroll-margin-top: 0;
+}
+
+.intro,
+.services,
+.principles,
+.process,
+.branches,
+.promotions,
+.contact {
+  padding-block: clamp(44px, 4vw, 56px);
+}
+
+@media (max-width: 720px) {
+  html {
+    scroll-padding-top: 82px;
+  }
+
+  .intro,
+  .services,
+  .principles,
+  .process,
+  .branches,
+  .promotions,
+  .contact {
+    padding-block: 40px;
+  }
+}
