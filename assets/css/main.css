@@ -1083,3 +1083,49 @@ button { touch-action: manipulation; }
   font-weight: 800;
   line-height: 1.4;
 }
+
+
+/* Reservation guide brand color hierarchy — Jayanti yellow and white. */
+.process .booking-heading .eyebrow {
+  color: var(--yellow);
+  font-weight: 800;
+}
+
+.process .booking-heading .eyebrow > span {
+  background: var(--yellow);
+}
+
+.process .booking-title-highlight {
+  color: var(--yellow);
+  text-shadow: 0 0 24px rgba(253, 199, 41, .12);
+}
+
+.process .booking-heading > p:last-child {
+  color: rgba(255, 255, 255, .84);
+}
+
+.process .booking-steps li {
+  border-color: rgba(255, 255, 255, .15);
+  background: linear-gradient(145deg, rgba(255,255,255,.055), rgba(255,255,255,.018));
+}
+
+.process .booking-steps li > h3 {
+  color: var(--yellow);
+  font-size: clamp(15px, 1.1vw, 17px);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.process .booking-steps li > p {
+  color: rgba(255, 255, 255, .86);
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .process .booking-steps li:hover,
+  .process .booking-steps li:focus-within {
+    border-color: rgba(253, 199, 41, .58);
+    box-shadow: 0 16px 34px rgba(0,0,0,.22), 0 0 24px rgba(253,199,41,.07);
+  }
+}
