@@ -33,6 +33,9 @@ class SiteParser(HTMLParser):
         self.local_assets: list[tuple[str, str]] = []
         self.image_without_alt: list[str] = []
         self.external_blank_without_rel: list[str] = []
+        self.aria_references: list[tuple[str, str]] = []
+        self.external_web_urls: list[tuple[str, str, str]] = []
+        self.branch_buttons: list[dict[str, str]] = []
         self.tag_counts: Counter[str] = Counter()
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
@@ -48,6 +51,22 @@ class SiteParser(HTMLParser):
         element_id = values.get("id")
         if element_id:
             self.ids.append(element_id)
+
+        for attribute in ("aria-labelledby", "aria-describedby", "aria-controls", "aria-owns"):
+            for target_id in (values.get(attribute) or "").split():
+                self.aria_references.append((attribute, target_id))
+
+        for attribute in ("href", "src"):
+            raw_url = values.get(attribute) or ""
+            if raw_url.startswith("//") or re.match(r"^https?://", raw_url, re.IGNORECASE):
+                self.external_web_urls.append((tag, attribute, raw_url))
+
+        if tag == "button" and "branch-map-button" in (values.get("class") or "").split():
+            self.branch_buttons.append({
+                "name": values.get("data-branch-name") or "",
+                "address": values.get("data-branch-address") or "",
+                "chat_url": values.get("data-chat-url") or "",
+            })
 
         href = values.get("href") or ""
         if tag == "a" and href.startswith("#") and len(href) > 1:
@@ -166,6 +185,17 @@ def main() -> int:
     if missing_fragments:
         fail("Broken in-page links: " + ", ".join("#" + item for item in missing_fragments))
 
+    missing_aria_targets = sorted({
+        target for _, target in parser.aria_references if target not in parser.ids
+    })
+    if missing_aria_targets:
+        fail("ARIA attributes reference missing IDs: " + ", ".join(missing_aria_targets))
+
+    for tag, attribute, value in parser.external_web_urls:
+        parsed_url = urlsplit(value)
+        if parsed_url.scheme.lower() != "https" or not parsed_url.netloc or parsed_url.username or parsed_url.password:
+            fail(f"External {tag} {attribute} must use a safe absolute HTTPS URL: {value}")
+
     if parser.image_without_alt:
         fail("Images missing alt attributes: " + ", ".join(parser.image_without_alt))
 
@@ -183,17 +213,63 @@ def main() -> int:
             continue
         if not local_path.is_file():
             fail(f"Missing local {tag} asset: {raw_path}")
+        elif tag == "img":
+            image_size = local_path.stat().st_size
+            if image_size > 500 * 1024:
+                warnings.append(
+                    f"Large local image ({image_size / 1024:.0f} KB): {raw_path}; "
+                    "consider resizing or compressing it."
+                )
 
     json_ld_blocks = re.findall(
         r"<script\b(?=[^>]*type=[\"']application/ld\+json[\"'])[^>]*>(.*?)</script>",
         html,
         flags=re.IGNORECASE | re.DOTALL,
     )
+    parsed_json_ld: list[dict] = []
     for index, block in enumerate(json_ld_blocks, start=1):
         try:
-            json.loads(block)
+            value = json.loads(block)
+            if isinstance(value, dict):
+                parsed_json_ld.append(value)
         except json.JSONDecodeError as exc:
             fail(f"JSON-LD block {index} is invalid: {exc}")
+
+    auto_repair = next(
+        (item for item in parsed_json_ld if item.get("@type") == "AutoRepair"),
+        None,
+    )
+    if auto_repair:
+        departments = auto_repair.get("department", [])
+        if not isinstance(departments, list):
+            fail("AutoRepair department must be an array")
+            departments = []
+        if len(parser.branch_buttons) != len(departments):
+            fail(
+                "Branch selector count does not match AutoRepair department count: "
+                f"{len(parser.branch_buttons)} vs {len(departments)}"
+            )
+        schema_phones = {
+            re.sub(r"\D", "", str(item.get("telephone", ""))): item
+            for item in departments if isinstance(item, dict)
+        }
+        seen_branch_phones: set[str] = set()
+        for branch in parser.branch_buttons:
+            name = branch["name"] or "(unnamed branch)"
+            if not branch["name"] or not branch["address"]:
+                fail(f"Branch selector is missing its name or address: {name}")
+            parsed_chat = urlsplit(branch["chat_url"])
+            phone = re.sub(r"\D", "", parsed_chat.path.strip("/"))
+            if parsed_chat.scheme != "https" or parsed_chat.netloc.lower() != "wa.me" or not phone:
+                fail(f"Branch WhatsApp URL is invalid for {name}: {branch['chat_url']}")
+                continue
+            if phone in seen_branch_phones:
+                fail(f"Duplicate branch WhatsApp number: {phone}")
+            seen_branch_phones.add(phone)
+            if phone not in schema_phones:
+                fail(f"Branch WhatsApp number does not match AutoRepair department data: {name}")
+        if len(seen_branch_phones) != len(departments):
+            fail("AutoRepair department phone numbers do not match the branch selectors")
 
     if not json_ld_blocks:
         warnings.append("No JSON-LD structured data block was found")

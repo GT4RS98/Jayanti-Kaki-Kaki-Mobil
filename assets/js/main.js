@@ -106,8 +106,7 @@ if (menuToggle && primaryNavigation) {
     [".section-heading > *", ".service-card"],
     [".booking-heading > *", ".booking-steps li"],
     [".promo-heading > *"],
-    [".principles-title > *", ".principle-list article"],
-    [".process-heading > *", ".process-steps article"],
+    [".process-heading > *"],
     [".branch-map"],
     [".contact-copy > *"],
     [".footer-main > *"]
@@ -204,7 +203,11 @@ if (backToTopButton) {
       openMapLink.href = openUrl;
       const bookingMessage = `Halo Admin Jayanti cabang ${branchName}, saya ingin booking jadwal pemeriksaan mobil.`;
       chatAdminLink.href = `${chatUrl}?text=${encodeURIComponent(bookingMessage)}`;
-      chatAdminLink.textContent = "Booking via WhatsApp →";
+      chatAdminLink.replaceChildren(document.createTextNode("Booking via WhatsApp "));
+      const arrow = document.createElement("span");
+      arrow.setAttribute("aria-hidden", "true");
+      arrow.textContent = "→";
+      chatAdminLink.append(arrow);
       chatAdminLink.setAttribute("aria-label", `Booking melalui WhatsApp admin cabang ${branchName}`);
 
       branchButtons.forEach((item) => {
@@ -405,7 +408,7 @@ if (backToTopButton) {
 // Track each interactive card's local pointer position for a soft yellow sheen.
 (() => {
   if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-  const cards = document.querySelectorAll(".process-steps article, .booking-steps li");
+  const cards = document.querySelectorAll(".booking-steps li");
   cards.forEach((card) => {
     card.addEventListener("pointermove", (event) => {
       const rect = card.getBoundingClientRect();
