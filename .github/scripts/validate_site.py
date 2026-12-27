@@ -250,7 +250,7 @@ def main() -> int:
                 f"{len(parser.branch_buttons)} vs {len(departments)}"
             )
         schema_phones = {
-            re.sub(r"\\D", "", str(item.get("telephone", ""))): item
+            re.sub(r"\D", "", str(item.get("telephone", ""))): item
             for item in departments if isinstance(item, dict)
         }
         seen_branch_phones: set[str] = set()
@@ -259,7 +259,7 @@ def main() -> int:
             if not branch["name"] or not branch["address"]:
                 fail(f"Branch selector is missing its name or address: {name}")
             parsed_chat = urlsplit(branch["chat_url"])
-            phone = re.sub(r"\\D", "", parsed_chat.path.strip("/"))
+            phone = re.sub(r"\D", "", parsed_chat.path.strip("/"))
             if parsed_chat.scheme != "https" or parsed_chat.netloc.lower() != "wa.me" or not phone:
                 fail(f"Branch WhatsApp URL is invalid for {name}: {branch['chat_url']}")
                 continue
