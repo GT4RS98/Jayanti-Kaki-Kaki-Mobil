@@ -962,3 +962,102 @@ button { touch-action: manipulation; }
     width: 100%;
   }
 }
+
+
+/* Booking guide: clear hierarchy with restrained, responsive card motion. */
+.booking-guide {
+  margin-top: clamp(52px, 7vw, 88px);
+  padding-top: clamp(30px, 4vw, 48px);
+  border-top: 1px solid rgba(255,255,255,.14);
+}
+.booking-heading { max-width: 720px; margin-bottom: 28px; }
+.booking-heading .eyebrow { margin-bottom: 14px; font-size: 11px; letter-spacing: .16em; }
+.booking-heading h3 { max-width: 18ch; margin-bottom: 12px; font-size: clamp(25px, 3.3vw, 38px); font-weight: 800; letter-spacing: -.045em; line-height: 1.16; }
+.booking-heading > p:last-child { max-width: 58ch; margin: 0; color: rgba(255,255,255,.72); font-size: 14px; line-height: 1.75; }
+.booking-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; counter-reset: booking; }
+.booking-steps li {
+  position: relative;
+  min-width: 0;
+  min-height: 205px;
+  overflow: hidden;
+  padding: 22px 18px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(255,255,255,.045), rgba(255,255,255,.012));
+  transition: transform .48s cubic-bezier(.22,1,.36,1), border-color .38s ease, background-color .38s ease, box-shadow .48s ease;
+  transform: translateZ(0);
+}
+.booking-steps li::before {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(220px circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 0%), rgba(253,199,41,.12), transparent 68%);
+  content: "";
+  opacity: 0;
+  transition: opacity .35s ease;
+  pointer-events: none;
+}
+.booking-steps li > * { position: relative; z-index: 1; }
+.booking-steps li > span { display: inline-block; margin-bottom: 22px; color: var(--yellow); font-size: 11px; font-weight: 800; letter-spacing: .14em; }
+.booking-steps h4 { margin: 0 0 9px; font-size: 15px; font-weight: 800; line-height: 1.4; }
+.booking-steps p { margin: 0; color: rgba(255,255,255,.72); font-size: 12px; line-height: 1.7; }
+.process-steps article {
+  border-radius: 10px;
+  background: linear-gradient(145deg, rgba(255,255,255,.025), rgba(255,255,255,0));
+  transition: transform .5s cubic-bezier(.22,1,.36,1), background .45s ease, box-shadow .5s ease, border-color .4s ease;
+}
+.process-steps article::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(280px circle at var(--card-pointer-x, 50%) var(--card-pointer-y, 0%), rgba(253,199,41,.105), transparent 70%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .4s ease;
+}
+.process-steps article > * { position: relative; z-index: 1; }
+@media (hover: hover) and (pointer: fine) {
+  .process-steps article:hover,
+  .process-steps article:focus-within { transform: translateY(-6px); background-color: rgba(253,199,41,.035); box-shadow: 0 18px 38px rgba(0,0,0,.18); }
+  .process-steps article:hover::after,
+  .process-steps article:focus-within::after,
+  .booking-steps li:hover::before,
+  .booking-steps li:focus-within::before { opacity: 1; }
+  .booking-steps li:hover,
+  .booking-steps li:focus-within { transform: translateY(-5px); border-color: rgba(253,199,41,.42); background-color: rgba(253,199,41,.035); box-shadow: 0 16px 34px rgba(0,0,0,.2); }
+}
+.pointer-spotlight {
+  position: fixed;
+  z-index: 40;
+  top: 0;
+  left: 0;
+  width: 148px;
+  height: 148px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(253,199,41,.15) 0%, rgba(253,199,41,.075) 34%, rgba(253,199,41,0) 72%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-50%, -50%, 0);
+  transition: opacity .22s ease;
+  will-change: transform;
+}
+.pointer-spotlight.is-visible { opacity: 1; }
+@media (max-width: 1100px) {
+  .booking-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .booking-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  .booking-steps li { min-height: 175px; padding: 18px 14px; }
+  .booking-steps li > span { margin-bottom: 16px; }
+  .booking-heading h3 { max-width: 22ch; }
+  .pointer-spotlight { display: none; }
+}
+@media (max-width: 420px) {
+  .booking-steps { grid-template-columns: 1fr; }
+  .booking-steps li { min-height: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .process-steps article, .booking-steps li, .pointer-spotlight { transition: none !important; }
+  .process-steps article:hover, .booking-steps li:hover { transform: none; }
+  .pointer-spotlight { display: none; }
+}
