@@ -1129,3 +1129,79 @@ button { touch-action: manipulation; }
     box-shadow: 0 16px 34px rgba(0,0,0,.22), 0 0 24px rgba(253,199,41,.07);
   }
 }
+
+
+/* Slow, soft pop-up motion for branch actions and key customer CTAs. */
+.branch-map-open,
+.branch-map-chat,
+.branch-map-button {
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 760ms cubic-bezier(.16, 1, .3, 1),
+    box-shadow 760ms cubic-bezier(.16, 1, .3, 1),
+    background-color 620ms ease,
+    color 620ms ease,
+    border-color 620ms ease,
+    filter 620ms ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .branch-map-open:hover,
+  .branch-map-chat:hover {
+    transform: translate3d(0, -4px, 0) scale(1.025);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .28), 0 0 18px rgba(253, 199, 41, .12);
+  }
+
+  .branch-map-button:hover:not(.is-active) {
+    transform: translate3d(0, -3px, 0) scale(1.02);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, .2);
+  }
+}
+
+/* Consultation content settles gently instead of reacting abruptly. */
+.principle-list article,
+.process-steps article {
+  transition:
+    transform 860ms cubic-bezier(.16, 1, .3, 1),
+    background-color 760ms ease,
+    border-color 760ms ease,
+    box-shadow 860ms cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .principle-list article:hover,
+  .process-steps article:hover {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* “Info Lebih Lanjut” promo CTA uses the same soft pop-up feel. */
+.promo-claim {
+  transition:
+    transform 760ms cubic-bezier(.16, 1, .3, 1),
+    box-shadow 760ms cubic-bezier(.16, 1, .3, 1),
+    background-color 620ms ease,
+    color 620ms ease,
+    filter 620ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .promo-claim:hover {
+    transform: translate3d(0, -4px, 0) scale(1.015);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .24), 0 0 18px rgba(253, 199, 41, .1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branch-map-open,
+  .branch-map-chat,
+  .branch-map-button,
+  .principle-list article,
+  .process-steps article,
+  .promo-claim {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+}
