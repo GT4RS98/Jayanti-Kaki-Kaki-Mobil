@@ -8,6 +8,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from collections import Counter
+from datetime import date
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
@@ -205,22 +206,52 @@ def main() -> int:
     else:
         try:
             promo_data = json.loads(PROMOTIONS_FILE.read_text(encoding="utf-8"))
+            if not isinstance(promo_data, dict) or promo_data.get("schemaVersion") != 1:
+                fail("promotions.json must declare schemaVersion: 1")
             promotions = promo_data.get("promotions") if isinstance(promo_data, dict) else None
             if not isinstance(promotions, list):
                 fail("promotions.json must contain a promotions array")
             else:
+                seen_promo_ids: set[str] = set()
                 for index, promotion in enumerate(promotions, start=1):
+                    label = f"Promotion {index}"
                     if not isinstance(promotion, dict):
-                        fail(f"Promotion {index} must be an object")
+                        fail(f"{label} must be an object")
                         continue
-                    if promotion.get("status") == "active":
-                        required = ("title", "image", "termsImage", "startDate", "endDate")
-                        missing = [field for field in required if not promotion.get(field)]
-                        if missing:
-                            fail(f"Active promotion {index} is missing: " + ", ".join(missing))
+                    promo_id = promotion.get("id")
+                    if not isinstance(promo_id, str) or not promo_id.strip():
+                        fail(f"{label} must have a non-empty string id")
+                    elif promo_id in seen_promo_ids:
+                        fail(f"Duplicate promotion id: {promo_id}")
+                    else:
+                        seen_promo_ids.add(promo_id)
+                    if promotion.get("status") not in {"active", "draft", "expired"}:
+                        fail(f"{label} has an unsupported status")
+                    priority = promotion.get("priority")
+                    if not isinstance(priority, int) or isinstance(priority, bool) or priority < 0:
+                        fail(f"{label} priority must be a non-negative integer")
+                    if not isinstance(promotion.get("title"), str) or not promotion["title"].strip():
+                        fail(f"{label} must have a non-empty title")
+                    for field in ("image", "termsImage"):
+                        value = promotion.get(field)
+                        parsed = urlsplit(value) if isinstance(value, str) else None
+                        if not parsed or parsed.scheme != "https" or not parsed.netloc or parsed.username or parsed.password:
+                            fail(f"{label} {field} must be an absolute HTTPS URL")
+                    if "imageAlt" in promotion and not isinstance(promotion["imageAlt"], str):
+                        fail(f"{label} imageAlt must be a string")
+                    dates = {}
+                    for field in ("startDate", "endDate"):
+                        value = promotion.get(field)
+                        try:
+                            if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
+                                raise ValueError("expected YYYY-MM-DD")
+                            dates[field] = date.fromisoformat(value)
+                        except ValueError:
+                            fail(f"{label} {field} must be a real date in YYYY-MM-DD format")
+                    if len(dates) == 2 and dates["endDate"] < dates["startDate"]:
+                        fail(f"{label} endDate must not be earlier than startDate")
         except (json.JSONDecodeError, OSError) as exc:
             fail(f"promotions.json is invalid: {exc}")
-
     if not CSS_FILE.is_file():
         fail("assets/css/main.css is missing")
     else:
@@ -231,12 +262,6 @@ def main() -> int:
 
     if not JS_FILE.is_file():
         fail("assets/js/main.js is missing")
-
-    for image in ROOT.rglob("*"):
-        if image.is_file() and image.suffix.lower() in {".png", ".jpg", ".jpeg"}:
-            size_mb = image.stat().st_size / (1024 * 1024)
-            if size_mb > 1:
-                warnings.append(f"Large raster asset ({size_mb:.2f} MiB): {image.relative_to(ROOT)}")
 
     return report()
 

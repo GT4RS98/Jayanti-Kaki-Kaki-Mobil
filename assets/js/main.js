@@ -223,18 +223,37 @@ if (backToTopButton) {
   const track = document.querySelector("[data-promo-track]");
   const emptyState = document.querySelector("[data-promo-empty]");
   const controls = document.querySelector("[data-promo-controls]");
-  const disclaimer = document.querySelector("[data-promo-disclaimer]");
   const notice = document.querySelector("[data-promo-notice]");
   if (!section || !track || !emptyState || !controls || !notice) return;
 
   const today = new Date();
   today.setHours(0, 0, 0, 0);
-  const isValidDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value || "");
+
+  // Date() normalizes impossible dates; validate calendar components first.
+  const parseDateOnly = (value) => {
+    if (typeof value !== "string" || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const [year, month, day] = value.split("-").map(Number);
+    const parsed = new Date(year, month - 1, day);
+    if (parsed.getFullYear() !== year || parsed.getMonth() !== month - 1 || parsed.getDate() !== day) return null;
+    parsed.setHours(0, 0, 0, 0);
+    return parsed;
+  };
+
+  // Promotion data must never create unsafe clickable links or image sources.
+  const safeHttpsUrl = (value) => {
+    if (typeof value !== "string" || !value.trim()) return null;
+    try {
+      const url = new URL(value);
+      return url.protocol === "https:" && !url.username && !url.password ? url.href : null;
+    } catch (_) { return null; }
+  };
+
   const isCurrentPromotion = (promo) => {
-    if (!promo || promo.status !== "active" || !isValidDate(promo.startDate) || !isValidDate(promo.endDate)) return false;
-    const start = new Date(`${promo.startDate}T00:00:00`);
-    const end = new Date(`${promo.endDate}T23:59:59`);
-    return !Number.isNaN(start.getTime()) && !Number.isNaN(end.getTime()) && start <= today && end >= today && end >= start;
+    if (!promo || promo.status !== "active") return false;
+    const start = parseDateOnly(promo.startDate);
+    const end = parseDateOnly(promo.endDate);
+    if (!start || !end || end < start || end < today || start > today) return false;
+    return Boolean(safeHttpsUrl(promo.image) && safeHttpsUrl(promo.termsImage));
   };
 
   const makeElement = (tag, className, text) => {
@@ -246,7 +265,7 @@ if (backToTopButton) {
 
   const formatDate = (value) => new Intl.DateTimeFormat("id-ID", {
     day: "numeric", month: "long", year: "numeric"
-  }).format(new Date(`${value}T00:00:00`));
+  }).format(parseDateOnly(value));
 
   const renderPromotion = (promo) => {
     const card = makeElement("article", "promo-card");
@@ -255,13 +274,15 @@ if (backToTopButton) {
     const addPoster = (source, label, alt) => {
       if (!source) return;
       const posterLink = makeElement("a", "promo-card-poster");
-      posterLink.href = source;
+      const safeSource = safeHttpsUrl(source);
+      if (!safeSource) return;
+      posterLink.href = safeSource;
       posterLink.target = "_blank";
       posterLink.rel = "noopener noreferrer";
       posterLink.setAttribute("aria-label", `Buka poster ${label}: ${promo.title}`);
 
       const posterImage = makeElement("img", "promo-card-image");
-      posterImage.src = source;
+      posterImage.src = safeSource;
       posterImage.alt = alt;
       posterImage.loading = "lazy";
       posterImage.decoding = "async";
@@ -282,7 +303,7 @@ if (backToTopButton) {
     content.append(makeElement("p", "promo-card-date", dateText));
 
     const moreInfo = makeElement("a", "promo-claim", "Info Lebih Lanjut ↗");
-    moreInfo.href = promo.termsImage || promo.image;
+    moreInfo.href = safeHttpsUrl(promo.termsImage) || safeHttpsUrl(promo.image);
     moreInfo.target = "_blank";
     moreInfo.rel = "noopener noreferrer";
     moreInfo.setAttribute("aria-label", `Lihat informasi lengkap ${promo.title}`);
@@ -333,7 +354,6 @@ if (backToTopButton) {
 
       emptyState.hidden = true;
       controls.hidden = promotions.length < 2;
-      if (disclaimer) disclaimer.hidden = false;
       promotions.forEach((promo) => track.append(renderPromotion(promo)));
 
       const firstPromo = promotions[0];
