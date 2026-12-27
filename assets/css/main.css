@@ -1061,3 +1061,25 @@ button { touch-action: manipulation; }
   .process-steps article:hover, .booking-steps li:hover { transform: none; }
   .pointer-spotlight { display: none; }
 }
+
+
+/* Reservation guide replaces the former consultation process steps. */
+.process .booking-guide {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+.process .booking-heading h2 {
+  max-width: 18ch;
+  margin: 0 0 12px;
+  font-size: clamp(25px, 3.3vw, 38px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1.16;
+}
+.process .booking-steps li > h3 {
+  margin: 0 0 9px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.4;
+}
