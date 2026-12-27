@@ -243,7 +243,7 @@ def main() -> int:
                     for field in ("startDate", "endDate"):
                         value = promotion.get(field)
                         try:
-                            if not isinstance(value, str) or not re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", value):
+                            if not isinstance(value, str) or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value):
                                 raise ValueError("expected YYYY-MM-DD")
                             dates[field] = date.fromisoformat(value)
                         except ValueError:
