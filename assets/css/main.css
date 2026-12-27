@@ -1254,3 +1254,113 @@ section[id],
     padding-block: 40px;
   }
 }
+
+
+/* Booking step icons and a consistent, restrained interaction-motion system. */
+.process .booking-steps li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  transition:
+    transform 720ms cubic-bezier(.16, 1, .3, 1),
+    border-color 620ms ease,
+    background-color 620ms ease,
+    box-shadow 720ms cubic-bezier(.16, 1, .3, 1);
+}
+.booking-step-icon {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  place-items: center;
+  margin-bottom: 20px;
+  border: 1px solid rgba(253, 199, 41, .34);
+  border-radius: 10px;
+  background: rgba(253, 199, 41, .09);
+  color: var(--yellow);
+}
+.booking-step-icon svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.process .booking-steps li > h3 { margin-bottom: 9px; }
+.footer-contact-button,
+.branch-map-chat,
+.promo-claim {
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 760ms cubic-bezier(.16, 1, .3, 1),
+    box-shadow 760ms cubic-bezier(.16, 1, .3, 1),
+    background-color 620ms ease,
+    color 620ms ease,
+    border-color 620ms ease,
+    filter 620ms ease;
+}
+.footer-contact-button span,
+.branch-map-chat span,
+.branch-map-open span,
+.hero-primary-action span,
+.hero-secondary-action span,
+.text-link span,
+.promo-notice-arrow {
+  display: inline-block;
+  transition: transform 620ms cubic-bezier(.16, 1, .3, 1);
+}
+@media (hover: hover) and (pointer: fine) {
+  .footer-contact-button:hover,
+  .branch-map-chat:hover,
+  .promo-claim:hover {
+    transform: translate3d(0, -4px, 0) scale(1.02);
+    box-shadow: 0 14px 28px rgba(0, 0, 0, .24), 0 0 18px rgba(253, 199, 41, .1);
+  }
+  .footer-contact-button:hover span,
+  .branch-map-chat:hover span,
+  .branch-map-open:hover span,
+  .hero-primary-action:hover span,
+  .hero-secondary-action:hover span,
+  .text-link:hover span,
+  .promo-notice-link:hover .promo-notice-arrow {
+    transform: translateX(3px);
+  }
+  .process .booking-steps li:hover,
+  .process .booking-steps li:focus-within {
+    transform: translate3d(0, -4px, 0);
+    border-color: rgba(253, 199, 41, .58);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, .22), 0 0 24px rgba(253, 199, 41, .07);
+  }
+}
+@media (hover: none), (pointer: coarse) {
+  .footer-contact-button:hover,
+  .branch-map-chat:hover,
+  .promo-claim:hover,
+  .process .booking-steps li:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
+@media (max-width: 720px) {
+  .booking-step-icon { width: 34px; height: 34px; margin-bottom: 15px; }
+  .booking-step-icon svg { width: 19px; height: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-contact-button,
+  .branch-map-chat,
+  .promo-claim,
+  .process .booking-steps li,
+  .footer-contact-button span,
+  .branch-map-chat span,
+  .branch-map-open span,
+  .hero-primary-action span,
+  .hero-secondary-action span,
+  .text-link span,
+  .promo-notice-arrow {
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+}

@@ -204,7 +204,7 @@ if (backToTopButton) {
       openMapLink.href = openUrl;
       const bookingMessage = `Halo Admin Jayanti cabang ${branchName}, saya ingin booking jadwal pemeriksaan mobil.`;
       chatAdminLink.href = `${chatUrl}?text=${encodeURIComponent(bookingMessage)}`;
-      chatAdminLink.textContent = "Booking via WhatsApp ↗";
+      chatAdminLink.textContent = "Booking via WhatsApp →";
       chatAdminLink.setAttribute("aria-label", `Booking melalui WhatsApp admin cabang ${branchName}`);
 
       branchButtons.forEach((item) => {
@@ -303,11 +303,11 @@ if (backToTopButton) {
     const dateText = `Berlaku ${formatDate(promo.startDate)} – ${formatDate(promo.endDate)}`;
     content.append(makeElement("p", "promo-card-date", dateText));
 
-    const moreInfo = makeElement("a", "promo-claim", "Info Lebih Lanjut ↗");
-    moreInfo.href = safeHttpsUrl(promo.termsImage) || safeHttpsUrl(promo.image);
+    const moreInfo = makeElement("a", "promo-claim", "Info Lebih Lanjut →");
+    moreInfo.href = "https://wa.me/6281908335809";
     moreInfo.target = "_blank";
     moreInfo.rel = "noopener noreferrer";
-    moreInfo.setAttribute("aria-label", `Lihat informasi lengkap ${promo.title}`);
+    moreInfo.setAttribute("aria-label", `Hubungi Jayanti melalui WhatsApp pusat untuk informasi dan layanan promo ${promo.title}`);
     content.append(moreInfo);
     card.append(content);
     return card;
