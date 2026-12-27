@@ -1205,3 +1205,15 @@ button { touch-action: manipulation; }
     will-change: auto;
   }
 }
+
+
+/* Reduce excessive vertical whitespace around the reservation guide section. */
+.process {
+  padding-block: clamp(52px, 5vw, 64px);
+}
+
+@media (max-width: 720px) {
+  .process {
+    padding-block: 48px;
+  }
+}
