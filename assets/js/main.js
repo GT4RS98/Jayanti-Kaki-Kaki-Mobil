@@ -104,6 +104,7 @@ if (menuToggle && primaryNavigation) {
     [".hero-copy > *", ".hero-art"],
     [".intro-layout > *"],
     [".section-heading > *", ".service-card"],
+    [".booking-heading > *", ".booking-steps li"],
     [".promo-heading > *"],
     [".principles-title > *", ".principle-list article"],
     [".process-heading > *", ".process-steps article"],
@@ -368,4 +369,48 @@ if (backToTopButton) {
       console.warn("Promo Jayanti tidak dapat dimuat:", error);
       emptyState.hidden = false;
     });
+})();
+
+
+// Small Jayanti-yellow pointer spotlight for precise mouse/trackpad devices only.
+(() => {
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!finePointer || reduceMotion) return;
+
+  const spotlight = document.createElement("div");
+  spotlight.className = "pointer-spotlight";
+  spotlight.setAttribute("aria-hidden", "true");
+  document.body.append(spotlight);
+
+  let frame = 0;
+  let x = 0;
+  let y = 0;
+  window.addEventListener("pointermove", (event) => {
+    if (event.pointerType !== "mouse") return;
+    x = event.clientX;
+    y = event.clientY;
+    spotlight.classList.add("is-visible");
+    if (frame) return;
+    frame = window.requestAnimationFrame(() => {
+      spotlight.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%)`;
+      frame = 0;
+    });
+  }, { passive: true });
+
+  document.documentElement.addEventListener("pointerleave", () => spotlight.classList.remove("is-visible"));
+  document.documentElement.addEventListener("pointerenter", () => spotlight.classList.add("is-visible"));
+})();
+
+// Track each interactive card's local pointer position for a soft yellow sheen.
+(() => {
+  if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  const cards = document.querySelectorAll(".process-steps article, .booking-steps li");
+  cards.forEach((card) => {
+    card.addEventListener("pointermove", (event) => {
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty("--card-pointer-x", `${event.clientX - rect.left}px`);
+      card.style.setProperty("--card-pointer-y", `${event.clientY - rect.top}px`);
+    }, { passive: true });
+  });
 })();
