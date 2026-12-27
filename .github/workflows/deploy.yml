@@ -15,6 +15,7 @@ jobs:
   validate:
     name: Validate website source
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out repository
         uses: actions/checkout@v4
@@ -27,6 +28,12 @@ jobs:
       - name: Validate HTML, local assets, JSON-LD, and CSS
         run: python3 .github/scripts/validate_site.py
 
+      - name: Compile Python validator
+        run: python3 -m py_compile .github/scripts/validate_site.py
+
+      - name: Validate promotion JSON
+        run: python3 -m json.tool assets/data/promotions.json > /dev/null
+
       - name: Check JavaScript syntax
         run: node --check assets/js/main.js
 
@@ -35,6 +42,7 @@ jobs:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: validate
     runs-on: [self-hosted, Linux, X64]
+    timeout-minutes: 10
     concurrency:
       group: jayanti-kaki-kaki-deploy
       cancel-in-progress: false
