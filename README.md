@@ -34,7 +34,7 @@ Alamat, kontak cabang, dan status operasional perlu dikonfirmasi secara berkala 
 
 ## Mengelola promo
 
-Edit `assets/data/promotions.json` untuk menambah atau memperbarui poster. Gunakan status `draft` saat materi belum siap. Promo hanya tampil jika status `active`, tanggal mulai dan akhir valid, serta hari ini berada dalam periode tersebut. Isi judul, deskripsi, URL poster, cabang yang berlaku, dan syarat & ketentuan sebelum mengaktifkan promo. Notifikasi kecil akan muncul otomatis saat setidaknya satu promo aktif; pengunjung dapat menutupnya hingga sesi browser berakhir.
+Edit `assets/data/promotions.json` untuk menambah atau memperbarui poster. Gunakan status `draft` saat materi belum siap. Promo hanya tampil jika status `active`, tanggal mulai dan akhir valid, serta hari ini berada dalam periode tersebut. Isi judul, deskripsi, URL poster, cabang yang berlaku, dan syarat & ketentuan sebelum mengaktifkan promo. Notifikasi kecil akan muncul otomatis saat setidaknya satu promo aktif; pengunjung dapat menutupnya hingga sesi browser berakhir. Periode promo mengikuti tanggal lokal perangkat pengunjung.
 
 ## Menjalankan secara lokal
 
@@ -42,7 +42,7 @@ Buka `index.html` langsung di browser, atau jalankan server statis dari direktor
 
 ## Pemeriksaan otomatis dan sebelum rilis
 
-GitHub Actions menjalankan pemeriksaan sumber saat pull request dan sebelum deployment ke server. Pemeriksaan mencakup referensi aset lokal, ID dan tautan bagian halaman, atribut alt gambar, tautan eksternal, JSON-LD, keseimbangan blok CSS, serta sintaks JavaScript. Peringatan ukuran gambar ditampilkan agar aset besar dapat diprioritaskan untuk optimasi.
+GitHub Actions menjalankan pemeriksaan sumber saat pull request dan sebelum deployment ke server. Pemeriksaan mencakup referensi aset lokal, ID dan tautan bagian halaman, target ARIA, atribut alt gambar, kebijakan URL HTTPS, keamanan tautan tab baru, kecocokan nomor WhatsApp cabang dengan data AutoRepair, JSON-LD, keseimbangan blok CSS, validitas JSON promo, dan sintaks JavaScript. Gambar lokal berukuran lebih dari 500 KB menghasilkan peringatan optimasi. Pemeriksaan format URL tidak menjamin bahwa layanan eksternal selalu tersedia; ketersediaan tautan dan tampilan akhir tetap perlu diuji di browser.
 
 
 - Pastikan alamat, nomor kontak, dan status setiap cabang masih benar.
