@@ -940,3 +940,25 @@ button { touch-action: manipulation; }
     font-size: 12px;
   }
 }
+
+
+/* Center the paired promo flyers inside their own card columns. */
+.promo-card-posters {
+  justify-items: center;
+}
+
+.promo-card-poster {
+  width: min(100%, 300px);
+  justify-self: center;
+}
+
+@media (max-width: 480px) {
+  .promo-card-posters {
+    gap: 10px;
+    padding-inline: 14px;
+  }
+
+  .promo-card-poster {
+    width: 100%;
+  }
+}
